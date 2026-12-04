@@ -1,7 +1,5 @@
 ---
-import { getImage } from "astro:assets";
-import "@/styles/global.css";
-import Navbar from "@/components/layout/Navbar.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 import Hero from "@/components/sections/Hero.astro";
 import TechMarquee from "@/components/ui/TechMarquee.astro";
 import WhatIDo from "@/components/sections/WhatIDo.astro";
@@ -10,175 +8,15 @@ import Experience from "@/components/sections/Experience.astro";
 import Organizations from "@/components/sections/Organizations.astro";
 import ProfileTabs from "@/components/sections/ProfileTabs.astro";
 import Contact from "@/components/sections/Contact.astro";
-import profileImage from "@/assets/profile.webp";
-import { withBase } from "@/lib/withBase";
-
-const title = "Portofolio Novanni Indi Pradana";
-const description =
-  "Portfolio personal Novanni Indi Pradana - Software Developer & Data Engineer di BPS - Statistics Indonesia.";
-
-const site = Astro.site ?? new URL("https://novanniindipradana.com");
-const sitePath = site.pathname === "/" ? "" : site.pathname.replace(/\/$/, "");
-const siteUrl = site.toString().replace(/\/$/, "");
-const requestPath = Astro.url?.pathname ?? "/";
-const canonicalPath =
-  !sitePath ||
-  requestPath === sitePath ||
-  requestPath.startsWith(`${sitePath}/`)
-    ? requestPath
-    : requestPath === "/"
-    ? `${sitePath}/`
-    : `${sitePath}${requestPath}`;
-const ogImage = await getImage({
-  src: profileImage,
-  width: 1200,
-  quality: 88,
-  format: "jpeg",
-});
-const canonicalUrl = new URL(canonicalPath, site.origin).href;
-const ogImagePath =
-  ogImage.src.startsWith(sitePath) || !sitePath
-    ? ogImage.src
-    : `${sitePath}/${ogImage.src.replace(/^\//, "")}`;
-const ogImageUrl = new URL(ogImagePath, site.origin).href;
-const iconHref = withBase("logo.png");
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Novanni Indi Pradana",
-  url: siteUrl,
-  image: ogImageUrl,
-  jobTitle: "Software Developer & Data Engineer",
-  worksFor: {
-    "@type": "Organization",
-    name: "BPS - Statistics Indonesia",
-  },
-  sameAs: [
-    "https://www.linkedin.com/in/novanniindipradana",
-    "https://github.com/pradanain",
-    "https://instagram.com/pradanawae",
-  ],
-};
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Novanni Indi Pradana",
-  url: siteUrl,
-  description,
-  inLanguage: "en-US",
-  publisher: {
-    "@type": "Person",
-    name: "Novanni Indi Pradana",
-  },
-};
 ---
 
-<!DOCTYPE html>
-<html lang="en" data-ga-id="G-DM214RN0X6">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <script src={withBase("scripts/site.js")}></script>
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DM214RN0X6"
-    ></script>
-
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content="Novanni Indi Pradana" />
-
-    <link rel="canonical" href={canonicalUrl} />
-    <meta name="robots" content="index, follow" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
-    />
-
-    <meta
-      name="theme-color"
-      content="#0f172a"
-      media="(prefers-color-scheme: dark)"
-    />
-    <meta
-      name="theme-color"
-      content="#ffffff"
-      media="(prefers-color-scheme: light)"
-    />
-
-    <link rel="icon" type="image/png" href={iconHref} />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content="Foto Novanni Indi Pradana" />
-    <meta property="og:site_name" content="Novanni Indi Pradana" />
-    <meta property="og:locale" content="en_US" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:site" content="@pradanawae" />
-    <meta name="twitter:creator" content="@pradanawae" />
-
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)}
-    ></script>
-    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)}
-    ></script>
-  </head>
-
-  <body class="min-h-screen bg-background text-foreground antialiased">
-    <Navbar />
-
-    <main id="main">
-      <Hero />
-      <TechMarquee />
-      <WhatIDo />
-      <Projects />
-      <Experience />
-      <Organizations />
-      <ProfileTabs />
-      <Contact />
-    </main>
-
-    <footer class="border-t border-border/60 py-10">
-      <div class="container">
-        <p class="text-center text-sm text-muted-foreground">
-          © 2026 Novanni Indi Pradana. All rights reserved.
-        </p>
-      </div>
-    </footer>
-    <button
-      id="back-to-top"
-      aria-label="Kembali ke atas"
-      class="fixed bottom-6 right-6 z-50 rounded-full bg-primary p-3 text-primary-foreground shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-4 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:bottom-8 sm:right-8"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="h-5 w-5"
-      >
-        <path d="m18 15-6-6-6 6"></path>
-      </svg>
-    </button>
-  </body>
-</html>
+<BaseLayout lang="en">
+  <Hero lang="en" />
+  <TechMarquee />
+  <WhatIDo lang="en" />
+  <Projects lang="en" />
+  <Experience lang="en" />
+  <Organizations lang="en" />
+  <ProfileTabs lang="en" />
+  <Contact lang="en" />
+</BaseLayout>

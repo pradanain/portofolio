@@ -166,23 +166,6 @@
     @apply mt-2 text-sm md:text-base text-muted-foreground text-center mx-auto max-w-2xl;
   }
 
-  .nav-link {
-    @apply relative text-muted-foreground transition-colors hover:text-foreground;
-  }
-
-  .nav-link::after {
-    content: "";
-    @apply absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-primary transition-all;
-  }
-
-  .nav-link.is-active {
-    @apply text-foreground;
-  }
-
-  .nav-link.is-active::after {
-    width: 100%;
-  }
-
   .role-swap {
     display: inline-block;
     animation: roleSwap 0.45s ease;
@@ -261,20 +244,20 @@
     }
   }
 
-  .reveal-on-scroll {
+  .has-js .reveal-on-scroll {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out;
     will-change: opacity, transform;
   }
-  
-  .reveal-on-scroll.is-revealed {
+
+  .has-js .reveal-on-scroll.is-revealed {
     opacity: 1;
     transform: translateY(0);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .reveal-on-scroll {
+    .has-js .reveal-on-scroll {
       transition: none;
       opacity: 1;
       transform: none;

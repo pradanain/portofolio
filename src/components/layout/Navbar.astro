@@ -1,15 +1,21 @@
 ---
 import ThemeToggle from "@/components/ui/ThemeToggle.astro";
 import { buttonClass } from "@/lib/ui";
+import { getLangFromUrl, type Lang } from "@/lib/data";
 
-const isEn = Astro.url.pathname.includes('/en');
+interface Props {
+  lang?: Lang;
+}
+
+const lang = Astro.props.lang || getLangFromUrl(Astro.url);
+const isEn = lang === "en";
 
 const navItemsId = [
   { label: "Beranda", href: "#beranda" },
   { label: "Keahlian", href: "#keahlian" },
   { label: "Proyek", href: "#proyek" },
   { label: "Pengalaman", href: "#pengalaman" },
-  { label: "Profil", href: "#organisasi" },
+  { label: "Profil", href: "#profil" },
   { label: "Kontak", href: "#kontak" }
 ];
 
@@ -18,12 +24,11 @@ const navItemsEn = [
   { label: "Skills", href: "#keahlian" },
   { label: "Projects", href: "#proyek" },
   { label: "Experience", href: "#pengalaman" },
-  { label: "Profile", href: "#organisasi" },
+  { label: "Profile", href: "#profil" },
   { label: "Contact", href: "#kontak" }
 ];
 
 const navItems = isEn ? navItemsEn : navItemsId;
-
 const sectionIds = navItems.map((item) => item.href.replace("#", ""));
 ---
 
@@ -34,19 +39,19 @@ const sectionIds = navItems.map((item) => item.href.replace("#", ""));
   data-scroll-offset="88"
 >
   <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-border to-transparent"></div>
-  <div id="scroll-progress" class="absolute bottom-0 left-0 h-[2px] bg-primary w-0 transition-all duration-150 ease-out z-50"></div>
+  <div id="scroll-progress" aria-hidden="true" class="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-primary will-change-transform z-50"></div>
 
   <div class="container flex h-16 items-center gap-3">
     <a
       href="#beranda"
       class="group inline-flex items-center gap-2 rounded-lg px-2 py-1 text-sm font-semibold tracking-[0.2em] uppercase text-foreground transition hover:bg-secondary/60 focus:outline-none focus:ring-2 focus:ring-primary/40"
-      aria-label="Kembali ke Beranda"
+      aria-label={isEn ? "Back to Home" : "Kembali ke Beranda"}
     >
       <span class="hidden sm:inline">novanniindipradana</span>
       <span class="sm:hidden">nip</span>
     </a>
 
-    <nav class="hidden flex-1 items-center justify-center gap-1 lg:flex" aria-label="Navigasi utama">
+    <nav class="hidden flex-1 items-center justify-center gap-1 lg:flex" aria-label={isEn ? "Main navigation" : "Navigasi utama"}>
       {navItems.map((item) => (
         <a href={item.href} class="nav-link" data-nav-link>
           {item.label}
@@ -59,10 +64,10 @@ const sectionIds = navItems.map((item) => item.href.replace("#", ""));
         type="button"
         id="lang-toggle"
         class={buttonClass({ variant: "outline", size: "icon" })}
-        aria-label="Ganti Bahasa / Switch Language"
-        title="Switch Language"
+        aria-label={isEn ? "Switch to Indonesian" : "Ganti ke Bahasa Inggris"}
+        title={isEn ? "Switch to Indonesian" : "Ganti ke Bahasa Inggris"}
       >
-        <span class="text-[11px] font-bold tracking-wider" id="lang-text">ID</span>
+        <span class="text-[11px] font-bold tracking-wider" id="lang-text">{isEn ? "EN" : "ID"}</span>
       </button>
       <ThemeToggle />
 
@@ -70,7 +75,7 @@ const sectionIds = navItems.map((item) => item.href.replace("#", ""));
         <button
           type="button"
           class={buttonClass({ variant: "outline", size: "icon" })}
-          aria-label="Open menu"
+          aria-label={isEn ? "Open menu" : "Buka menu"}
           data-mobile-nav-open
         >
           <svg
@@ -102,7 +107,7 @@ const sectionIds = navItems.map((item) => item.href.replace("#", ""));
               <button
                 type="button"
                 class={buttonClass({ variant: "outline", size: "icon" })}
-                aria-label="Close menu"
+                aria-label={isEn ? "Close menu" : "Tutup menu"}
                 data-mobile-nav-close
               >
                 <svg
@@ -124,7 +129,7 @@ const sectionIds = navItems.map((item) => item.href.replace("#", ""));
               </button>
             </div>
 
-            <nav class="mt-8 flex flex-col gap-3 text-sm font-medium" aria-label="Mobile navigation">
+            <nav class="mt-8 flex flex-col gap-3 text-sm font-medium" aria-label={isEn ? "Mobile navigation" : "Navigasi mobile"}>
               {navItems.map((item) => (
                 <a
                   href={item.href}
@@ -192,9 +197,5 @@ const sectionIds = navItems.map((item) => item.href.replace("#", ""));
   .nav-link[data-active="true"] {
     color: hsl(var(--foreground));
     background: hsl(var(--secondary) / 0.8);
-  }
-
-  .nav-link[data-active="true"]::after {
-    content: none;
   }
 </style>

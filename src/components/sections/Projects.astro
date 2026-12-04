@@ -1,21 +1,24 @@
 ---
 import ProjectCard from "./ProjectCard.astro";
-import { getLangFromUrl, getPortfolioData } from "@/lib/data";
+import { buttonClass } from "@/lib/ui";
+import { getLangFromUrl, getPortfolioData, type Lang } from "@/lib/data";
 
 interface Props {
-  lang?: "id" | "en";
+  lang?: Lang;
 }
 
 const lang = Astro.props.lang || getLangFromUrl(Astro.url);
 const isEn = lang === "en";
 const data = getPortfolioData(lang);
-const { featuredProjects } = data;
-const { projects } = data;
+const { featuredProjects, projects } = data;
 const allProjects = [...featuredProjects, ...projects];
+
+const categories = ["All", ...Array.from(new Set(allProjects.map((p) => p.category)))];
+
 const sectionTitle = isEn ? "Projects" : "Proyek";
-const sectionDesc = isEn 
-  ? "A curated collection of projects I have worked on." 
-  : "Kumpulan proyek pilihan yang pernah saya kerjakan.";
+const sectionDesc = isEn
+  ? "A curated collection of production systems, web apps, and automation tools I have built."
+  : "Kumpulan sistem produksi, aplikasi web, dan alat otomatisasi pilihan yang pernah saya bangun.";
 const btnViewAll = isEn ? "View All Projects" : "Lihat Semua Proyek";
 ---
 
@@ -24,7 +27,7 @@ const btnViewAll = isEn ? "View All Projects" : "Lihat Semua Proyek";
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.08),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,0.08),transparent_40%)]"></div>
   </div>
 
-  <div class="container relative space-y-10">
+  <div class="container relative space-y-10" data-projects-filter>
     <div class="mx-auto max-w-2xl space-y-3 text-center">
       <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{sectionTitle}</h2>
       <p class="text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -32,26 +35,48 @@ const btnViewAll = isEn ? "View All Projects" : "Lihat Semua Proyek";
       </p>
     </div>
 
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      {categories.map((category) => (
+        <button
+          type="button"
+          class={buttonClass({
+            variant: category === "All" ? "default" : "secondary",
+            size: "sm",
+            className: "rounded-full px-3.5"
+          })}
+          aria-pressed={category === "All" ? "true" : "false"}
+          data-project-filter-btn={category}
+        >
+          {category === "All" ? (isEn ? "All" : "Semua") : category}
+        </button>
+      ))}
+    </div>
+
     <div class="grid gap-6 md:grid-cols-2" data-expandable-list="projects">
       {allProjects.map((project, idx) => {
         const isHidden = idx >= 4;
         return (
-          <div class={isHidden ? 'hidden' : ''} data-expandable-item={isHidden ? 'true' : 'false'}>
-            <ProjectCard project={project} />
+          <div
+            class={isHidden ? "hidden" : ""}
+            data-project-item
+            data-project-category={project.category}
+            data-expandable-item={isHidden ? "true" : "false"}
+          >
+            <ProjectCard project={project} lang={lang} />
           </div>
         );
       })}
     </div>
 
     {allProjects.length > 4 && (
-      <div class="mt-8 flex justify-center">
+      <div class="mt-8 flex justify-center" data-projects-expand-wrapper>
         <button
           type="button"
           data-expand-button="projects"
           class="inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 bg-transparent px-6 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-primary/10 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           <span data-original-text={btnViewAll} data-expanded-text={isEn ? "Show Less" : "Sembunyikan"}>{btnViewAll}</span>
-          <svg class="h-4 w-4 transition-transform duration-200" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="h-4 w-4 transition-transform duration-200" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m6 9 4 4 4-4"/>
           </svg>
         </button>

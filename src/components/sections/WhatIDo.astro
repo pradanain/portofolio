@@ -9,6 +9,11 @@ import {
   cardTitleClass,
   cx
 } from "@/lib/ui";
+import { getLangFromUrl, type Lang } from "@/lib/data";
+
+interface Props {
+  lang?: Lang;
+}
 
 type Service = {
   title: string;
@@ -17,7 +22,8 @@ type Service = {
   category: "Web" | "Backend" | "Data" | "Soft Skill";
 };
 
-const isEn = Astro.url.pathname.includes('/en');
+const lang = Astro.props.lang || getLangFromUrl(Astro.url);
+const isEn = lang === "en";
 
 const servicesId: Service[] = [
   {
@@ -99,25 +105,23 @@ const servicesEn: Service[] = [
 
 const services = isEn ? servicesEn : servicesId;
 
-const stack = [
-  "PHP",
-  "Laravel",
-  "React",
-  "Tailwind",
-  "MySQL",
-  "PostgreSQL",
-  "Python",
-  "R",
-  "Google Colab",
-  "Selenium",
-  "Playwright",
-  "Public Speaking",
-  "Problem Solving"
-];
+const highlights = isEn
+  ? [
+      { value: "3+ Years", label: "Web & Automation Dev" },
+      { value: "6+ Systems", label: "Production BPS & STIS Apps" },
+      { value: "2 Works", label: "National Paper & Copyright" },
+      { value: "3.71 GPA", label: "Cum Laude · Polstat STIS" }
+    ]
+  : [
+      { value: "3+ Tahun", label: "Pengembangan Web & Otomatisasi" },
+      { value: "6+ Sistem", label: "Aplikasi Produksi BPS & STIS" },
+      { value: "2 Karya", label: "Prosiding Nasional & Hak Cipta" },
+      { value: "IPK 3.71", label: "Cum Laude · Polstat STIS" }
+    ];
 
 const filters = ["All", "Web", "Backend", "Data", "Soft Skill"] as const;
 const sectionTitle = isEn ? "Skills" : "Keahlian";
-const sectionDesc = isEn 
+const sectionDesc = isEn
   ? "Focused on front-end, back-end development, data engineering, automation, and dashboards, with a commitment to continuous learning and improving solution quality."
   : "Berfokus pada pengembangan front-end, back-end, data engineering, automation, dan dashboard, dengan komitmen untuk terus belajar dan meningkatkan kualitas solusi.";
 const serviceCountLabel = isEn ? "services" : "layanan";
@@ -128,7 +132,12 @@ const serviceCountLabel = isEn ? "services" : "layanan";
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.08),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,0.08),transparent_40%)]"></div>
   </div>
 
-  <div class="container relative space-y-10" data-services-filter data-initial-filter="All">
+  <div
+    class="container relative space-y-10"
+    data-services-filter
+    data-initial-filter="All"
+    data-count-label={serviceCountLabel}
+  >
     <div class="mx-auto max-w-2xl space-y-3 text-center">
       <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{sectionTitle}</h2>
       <p class="text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -137,20 +146,20 @@ const serviceCountLabel = isEn ? "services" : "layanan";
     </div>
 
     <div class="space-y-8">
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
         {filters.map((filter) => (
           <button
             type="button"
             class={buttonClass({
               variant: filter === "All" ? "default" : "secondary",
               size: "sm",
-              className: "rounded-full"
+              className: "rounded-full px-3.5"
             })}
             aria-pressed={filter === "All" ? "true" : "false"}
             data-filter-button
             data-filter-value={filter}
           >
-            {filter}
+            {filter === "All" ? (isEn ? "All" : "Semua") : filter}
           </button>
         ))}
 
@@ -161,7 +170,7 @@ const serviceCountLabel = isEn ? "services" : "layanan";
         {services.map((service, idx) => (
           <article
             class={cardClass(
-              "group h-full overflow-hidden border-border/60 bg-card/70 transition-all duration-300 hover:-translate-y-2 hover:bg-card hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:hover:shadow-[0_8px_30px_rgba(255,255,255,0.05)] reveal-on-scroll"
+              "group flex h-full flex-col overflow-hidden border-border/60 bg-card/70 transition-all duration-300 hover:-translate-y-1.5 hover:bg-card hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:hover:shadow-[0_8px_30px_rgba(255,255,255,0.05)] reveal-on-scroll"
             )}
             data-service-card
             data-category={service.category}
@@ -178,7 +187,7 @@ const serviceCountLabel = isEn ? "services" : "layanan";
               <p class={cx(cardDescriptionClass, "leading-relaxed")}>{service.description}</p>
             </div>
 
-            <div class={cx(cardContentClass, "space-y-3")}>
+            <div class={cx(cardContentClass, "mt-auto space-y-3")}>
               <div class="flex flex-wrap gap-2">
                 {service.tags.map((item) => (
                   <span class={badgeClass({ variant: "outline", className: "rounded-full" })}>
@@ -197,22 +206,15 @@ const serviceCountLabel = isEn ? "services" : "layanan";
         ))}
       </div>
 
-      <div class="relative overflow-hidden rounded-2xl border border-border/60 bg-card/70 p-6">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.08),transparent_35%)]" aria-hidden="true"></div>
-        <div class="relative flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div class="space-y-1">
-            <p class="text-sm font-semibold text-foreground">Keahlian Utama</p>
-            <p class="text-sm text-muted-foreground">
-              Kombinasi tool dan soft skill yang paling sering dipakai.
+      <div class="grid grid-cols-2 gap-4 rounded-2xl border border-border/60 bg-card/70 p-6 backdrop-blur-sm md:grid-cols-4 reveal-on-scroll">
+        {highlights.map((stat) => (
+          <div class="space-y-1 text-center md:text-left">
+            <p class="font-display text-2xl font-bold tracking-tight text-gradient md:text-3xl">
+              {stat.value}
             </p>
+            <p class="text-xs text-muted-foreground sm:text-sm">{stat.label}</p>
           </div>
-
-          <div class="flex flex-wrap gap-2">
-            {stack.map((item) => (
-              <span class={badgeClass({ className: "rounded-full" })}>{item}</span>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   </div>
