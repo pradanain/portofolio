@@ -1,0 +1,40 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buttonClass } from "@/lib/ui";
+import { withBase } from "@/lib/withBase";
+---
+
+<BaseLayout
+  lang="id"
+  title="404 — Novanni Indi Pradana"
+  description="Halaman yang Anda cari tidak ditemukan atau telah dipindahkan."
+  noindex={true}
+>
+  <section class="section py-24 md:py-32">
+    <div class="container">
+      <div class="interactive-card mx-auto max-w-xl p-8 text-center sm:p-12">
+        <div class="space-y-4">
+          <div class="section-eyebrow mx-auto">HTTP 404</div>
+          <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Halaman Tidak Ditemukan
+          </h1>
+          <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Halaman yang Anda cari tidak tersedia atau telah dipindahkan.
+          </p>
+          <p class="text-xs leading-relaxed text-muted-foreground/80">
+            The page you are looking for doesn&apos;t exist or has been moved.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href={withBase("")} class={buttonClass({ size: "lg" })}>
+            Kembali ke Beranda
+          </a>
+          <a href={withBase("en/")} class={buttonClass({ size: "lg", variant: "outline" })}>
+            English Version
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

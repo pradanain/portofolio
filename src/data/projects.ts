@@ -1,4 +1,5 @@
 import type { ImageMetadata } from "astro";
+import type { Lang, LocalizedText, Project, ProjectCategory } from "@/types/portfolio";
 
 import dirgcGui from "@/assets/screenshots/dirgc-gui.webp";
 import sigapScreenshot from "@/assets/screenshots/sigap-6502.webp";
@@ -6,87 +7,288 @@ import tlBpkScreenshot from "@/assets/screenshots/tl-bpk.webp";
 import spbeScreenshot from "@/assets/screenshots/spbe-bps.webp";
 import spmbScreenshot from "@/assets/screenshots/spmb-stis.webp";
 import sigmaScreenshot from "@/assets/screenshots/sigma-stis.webp";
+import menaraScreenshot from "@/assets/screenshots/menara-6502.webp";
+import menaraMapScreenshot from "@/assets/screenshots/menara-map.webp";
+import menaraWilkerstatScreenshot from "@/assets/screenshots/menara-wilkerstat.webp";
+import menaraPendataanScreenshot from "@/assets/screenshots/menara-pendataan.webp";
+import menaraPerformaScreenshot from "@/assets/screenshots/menara-performa.webp";
+import menaraDetailPplScreenshot from "@/assets/screenshots/menara-detail-ppl.webp";
+import menaraDetailPmlScreenshot from "@/assets/screenshots/menara-detail-pml.webp";
+import menaraPercepatanScreenshot from "@/assets/screenshots/menara-percepatan.webp";
+import menaraUbDashboardScreenshot from "@/assets/screenshots/menara-ub-dashboard.webp";
+import menaraUsahaScreenshot from "@/assets/screenshots/menara-usaha.webp";
+import menaraPenghargaanScreenshot from "@/assets/screenshots/menara-penghargaan.webp";
+import semakinScreenshot from "@/assets/screenshots/semakin-6502.webp";
+import semakinMonitoringScreenshot from "@/assets/screenshots/semakin-monitoring.webp";
+import semakinTugasScreenshot from "@/assets/screenshots/semakin-tugas.webp";
+import satuDataScreenshot from "@/assets/screenshots/satu-data-bulungan.webp";
+import satuDataCatalogScreenshot from "@/assets/screenshots/satu-data-catalog.webp";
+import satuDataDetailScreenshot from "@/assets/screenshots/satu-data-detail.webp";
+import satuDataLoginScreenshot from "@/assets/screenshots/satu-data-login.webp";
+import pastiScreenshot from "@/assets/screenshots/pasti-6502.webp";
+import pastiQueueScreenshot from "@/assets/screenshots/pasti-queue.webp";
 
-export type ProjectCategory = "Web" | "Data" | "Automation" | "Mobile";
-
-export type Project = {
-  title: string;
-  description: string;
-  impact?: string;
+type ProjectRecord = {
+  title: LocalizedText;
+  description: LocalizedText;
+  impact?: LocalizedText;
+  year?: string;
   category: ProjectCategory;
   stack: string[];
   image?: ImageMetadata;
+  gallery?: { image: ImageMetadata; label: LocalizedText }[];
   demoUrl?: string;
   repoUrl?: string;
 };
 
-export const featuredProjects: Project[] = [
+const FEATURED_PROJECT_RECORDS: ProjectRecord[] = [
   {
-    title: "DIRGC - Otomatisasi Isian GC",
-    description:
-      "CLI berbasis Playwright untuk otomatisasi isian field GC dari Excel, dilengkapi logging pemantauan. Tersedia GUI PyQt5 + QFluentWidgets untuk non-terminal.",
-    impact:
-      "Mengurangi input manual dengan otomatisasi berbasis Excel dan logging terpusat.",
+    title: {
+      id: "MENARA SE2026 - Monitoring, Evaluasi, dan Rekap Area",
+      en: "MENARA SE2026 - Monitoring, Evaluation & Area Recap",
+    },
+    description: {
+      id: "MENARA adalah satu aplikasi terpadu untuk monitoring dan analisis pendataan Sensus Ekonomi 2026 Kabupaten Bulungan.",
+      en: "MENARA is an integrated application for monitoring and analyzing the 2026 Economic Census (SE2026) data collection in Bulungan Regency.",
+    },
+    impact: {
+      id: "Menyatukan pemantauan progres wilayah, performa petugas, dan analitik SE2026; mengantarkan BPS Kab. Bulungan meraih penghargaan Pengolahan, TI & Diseminasi Terbaik SE2026 se-Kalimantan Utara.",
+      en: "Unifies regional progress, officer performance, and SE2026 analytics; helped BPS Bulungan earn Best Processing, IT & Dissemination Award for SE2026 in North Kalimantan.",
+    },
+    year: "2026",
+    category: "Data",
+    stack: ["BPS", "SE2026", "Next.js", "FastAPI", "PostgreSQL", "Docker"],
+    image: menaraScreenshot,
+    gallery: [
+      { image: menaraScreenshot, label: { id: "Dashboard Door-to-Door", en: "Door-to-Door Dashboard" } },
+      { image: menaraMapScreenshot, label: { id: "Eksplorasi Peta Kecamatan", en: "Interactive District Map" } },
+      { image: menaraWilkerstatScreenshot, label: { id: "Peta Wilayah & Sebaran Tagging", en: "Census Area & Tagging Map" } },
+      { image: menaraPendataanScreenshot, label: { id: "Ringkasan Pendataan Wilayah", en: "Regional Enumeration Summary" } },
+      { image: menaraPerformaScreenshot, label: { id: "Monitoring Petugas (PPL & PML)", en: "Field Officer Monitoring (PPL & PML)" } },
+      { image: menaraDetailPplScreenshot, label: { id: "Detail Beban Tugas PPL", en: "Enumerator (PPL) Assignment Detail" } },
+      { image: menaraDetailPmlScreenshot, label: { id: "Kinerja Review Pengawas (PML)", en: "Supervisor (PML) Review Performance" } },
+      { image: menaraPercepatanScreenshot, label: { id: "Percepatan DTSEN PBI", en: "DTSEN PBI Acceleration" } },
+      { image: menaraUbDashboardScreenshot, label: { id: "Dashboard Usaha Besar", en: "Large Business Dashboard" } },
+      { image: menaraUsahaScreenshot, label: { id: "Daftar Target Usaha Besar", en: "Large Business Targets" } },
+      { image: menaraPenghargaanScreenshot, label: { id: "Piagam Penghargaan Terbaik SE2026 Kaltara", en: "Best SE2026 Processing & IT Award (North Kalimantan)" } },
+    ],
+    repoUrl: "https://github.com/bpskabbulungan/menara-6502",
+  },
+  {
+    title: {
+      id: "Satu Data Bulungan",
+      en: "Satu Data Bulungan",
+    },
+    description: {
+      id: "Portal data terpadu Pemerintah Kabupaten Bulungan untuk mempublikasikan data sektoral, memberikan akses publik terhadap dataset, serta menyediakan manajemen data (workflow, persetujuan, dan pengelolaan) bagi internal pemerintah daerah.",
+      en: "Integrated data portal for the Bulungan Regency Government to publish sectoral data, provide public access to datasets, and support internal data management (workflow, approval, and administration).",
+    },
+    impact: {
+      id: "Mendukung integrasi, tata kelola workflow persetujuan, dan keterbukaan data sektoral di Kabupaten Bulungan.",
+      en: "Supports cross-agency sectoral data integration, approval workflows, and public data openness in Bulungan Regency.",
+    },
+    year: "2026",
+    category: "Data",
+    stack: ["BPS", "Satu Data", "Next.js", "CKAN", "TypeScript", "Sectoral Statistics"],
+    image: satuDataScreenshot,
+    gallery: [
+      { image: satuDataScreenshot, label: { id: "Portal Publik", en: "Public Portal Home" } },
+      { image: satuDataCatalogScreenshot, label: { id: "Katalog Dataset", en: "Dataset Catalog" } },
+      { image: satuDataDetailScreenshot, label: { id: "Publikasi Infografis", en: "Infographics Publication" } },
+      { image: satuDataLoginScreenshot, label: { id: "Login Portal Internal", en: "Internal Portal Login" } },
+    ],
+    repoUrl: "https://github.com/pradanain/satudatabulungan",
+  },
+  {
+    title: {
+      id: "PASTI 6502 - Pelayanan Statistik Terpadu dan Terintegrasi",
+      en: "PASTI 6502 - Integrated Statistical Services",
+    },
+    description: {
+      id: "PASTI merupakan inovasi layanan yang dikembangkan untuk mendukung Pelayanan Statistik Terpadu BPS Kabupaten Bulungan. Layanan ini mencakup manajemen petugas, buku tamu, sistem antrean, hingga monitoring pengisian Survei Kebutuhan Data (SKD).",
+      en: "PASTI is a service innovation developed to support Integrated Statistical Services (PST) at BPS Bulungan Regency. It covers officer management, a digital guestbook, a queue system, and Data Needs Survey (SKD) completion monitoring.",
+    },
+    impact: {
+      id: "Mendigitalisasi alur layanan pengunjung PST dari buku tamu, antrean, hingga monitoring SKD.",
+      en: "Digitizes the end-to-end PST visitor flow from digital guestbook and queuing to SKD monitoring.",
+    },
+    year: "2025",
+    category: "Web",
+    stack: ["BPS", "Next.js", "TypeScript", "Prisma", "MySQL", "Tailwind CSS"],
+    image: pastiScreenshot,
+    gallery: [
+      { image: pastiScreenshot, label: { id: "Beranda & Menu Utama", en: "Home & Main Menu" } },
+      { image: pastiQueueScreenshot, label: { id: "Tampilan Antrean Publik Real-time", en: "Real-time Public Queue Display" } },
+    ],
+    repoUrl: "https://github.com/bpskabbulungan/pasti-6502",
+  },
+  {
+    title: {
+      id: "SEMAKIN 6502 - Sistem Monitoring Kinerja",
+      en: "SEMAKIN 6502 - Performance Monitoring System",
+    },
+    description: {
+      id: "SEMAKIN (Sistem Monitoring Kinerja) adalah platform internal untuk mencatat aktivitas harian pegawai, mengelola penugasan mingguan, dan menyajikan ringkasan kinerja lintas tim bagi pimpinan.",
+      en: "SEMAKIN (Performance Monitoring System) is an internal platform for recording daily employee activities, managing weekly assignments, and presenting cross-team performance summaries for leadership.",
+    },
+    impact: {
+      id: "Mempermudah pelaporan aktivitas harian dan pemantauan capaian penugasan lintas tim.",
+      en: "Streamlines daily activity reporting and cross-team assignment progress tracking.",
+    },
+    year: "2025",
+    category: "Web",
+    stack: ["BPS", "React", "NestJS", "Prisma", "MySQL", "Tailwind CSS"],
+    image: semakinScreenshot,
+    gallery: [
+      { image: semakinScreenshot, label: { id: "Dashboard Strategis", en: "Strategic Dashboard" } },
+      { image: semakinMonitoringScreenshot, label: { id: "Monitoring Laporan Harian", en: "Daily Report Monitoring" } },
+      { image: semakinTugasScreenshot, label: { id: "Tugas Mingguan", en: "Weekly Assignments" } },
+    ],
+    repoUrl: "https://github.com/pradanain/semakin-6502",
+  },
+];
+
+const PROJECT_RECORDS: ProjectRecord[] = [
+  {
+    title: {
+      id: "DIRGC - Otomatisasi Isian GC",
+      en: "DIRGC - GC Form Automation",
+    },
+    description: {
+      id: "CLI berbasis Playwright untuk otomatisasi isian field GC dari Excel, dilengkapi logging pemantauan. Tersedia GUI PyQt5 + QFluentWidgets untuk non-terminal.",
+      en: "Playwright-based CLI for automating GC field inputs from Excel, equipped with monitoring logs. PyQt5 + QFluentWidgets GUI is available for non-terminal users.",
+    },
+    impact: {
+      id: "Mengurangi input manual dengan otomatisasi berbasis Excel dan logging terpusat.",
+      en: "Reduces manual input with Excel-based automation and centralized logging.",
+    },
+    year: "2025",
     category: "Automation",
     stack: ["BPS", "Playwright", "Python", "Excel", "PyQt5", "QFluentWidgets"],
     image: dirgcGui,
-    repoUrl: "https://github.com/bpskabbulungan/otomatisasidirgc-6502"
+    repoUrl: "https://github.com/bpskabbulungan/otomatisasidirgc-6502",
   },
   {
-    title: "SIGAP - Sistem Informasi Pengingat Presensi",
-    description:
-      "Memudahkan BPS Kabupaten Bulungan memantau dan mengatur WhatsApp Bot pengingat presensi lewat satu dashboard terpusat, lengkap dengan jadwal otomatis, penyesuaian manual, dan monitoring koneksi bot.",
-    impact:
-      "Kontrol bot presensi dan jadwal otomatis dalam satu dashboard terpusat.",
+    title: {
+      id: "SIGAP - Sistem Informasi Pengingat Presensi",
+      en: "SIGAP - Attendance Reminder Information System",
+    },
+    description: {
+      id: "Memudahkan BPS Kabupaten Bulungan memantau dan mengatur WhatsApp Bot pengingat presensi lewat satu dashboard terpusat, lengkap dengan jadwal otomatis, penyesuaian manual, dan monitoring koneksi bot.",
+      en: "Facilitates BPS Bulungan Regency in monitoring and managing WhatsApp Bot attendance reminders through a centralized dashboard, complete with automated scheduling, manual adjustments, and bot connection monitoring.",
+    },
+    impact: {
+      id: "Kontrol bot presensi dan jadwal otomatis dalam satu dashboard terpusat.",
+      en: "Bot control and automated scheduling in a centralized dashboard.",
+    },
+    year: "2025",
     category: "Automation",
     stack: ["BPS", "Web Dashboard", "WhatsApp Bot", "Scheduling"],
     image: sigapScreenshot,
-    repoUrl: "https://github.com/bpskabbulungan/sigap-6502"
+    repoUrl: "https://github.com/bpskabbulungan/sigap-6502",
   },
   {
-    title: "TL BPK - Sistem Informasi Tindak Lanjut Rekomendasi BPK",
-    description:
-      "Sistem untuk mengelola proses tindak lanjut rekomendasi BPK secara end-to-end dengan akses terkontrol dan dokumentasi terpusat. Dievaluasi dengan black box testing dan CSUQ.",
-    impact:
-      "Merapikan tracking rekomendasi dengan dokumentasi terpusat dan akses terkontrol.",
+    title: {
+      id: "TL BPK - Sistem Informasi Tindak Lanjut Rekomendasi BPK",
+      en: "TL BPK - BPK Recommendation Follow-up Information System",
+    },
+    description: {
+      id: "Sistem untuk mengelola proses tindak lanjut rekomendasi BPK secara end-to-end dengan akses terkontrol dan dokumentasi terpusat. Dievaluasi dengan black box testing dan CSUQ.",
+      en: "A system to manage the BPK recommendation follow-up process end-to-end with controlled access and centralized documentation. Evaluated using black box testing and CSUQ.",
+    },
+    impact: {
+      id: "Merapikan tracking rekomendasi dengan dokumentasi terpusat dan akses terkontrol.",
+      en: "Organizes recommendation tracking with centralized documentation and controlled access.",
+    },
+    year: "2024",
     category: "Web",
     stack: ["BPS", "BPK", "Information System", "Workflow", "Audit", "Laravel"],
     image: tlBpkScreenshot,
-    repoUrl: "https://github.com/pradanain/tl-bpk-bps"
+    repoUrl: "https://github.com/pradanain/tl-bpk-bps",
   },
   {
-    title: "SPBE BPS - Sistem Manajemen Perubahan TI",
-    description:
-      "Sistem informasi terpadu untuk perencanaan, pengajuan, pengelolaan, dan evaluasi kegiatan SPBE sesuai arahan perubahan Kementerian PAN-RB, lengkap dengan dokumentasi terpusat dan kolaborasi tim.",
-    impact: "Mengelola perubahan TI end-to-end sesuai arahan PAN-RB.",
+    title: {
+      id: "SPBE BPS - Sistem Manajemen Perubahan TI",
+      en: "SPBE BPS - IT Change Management System",
+    },
+    description: {
+      id: "Sistem informasi terpadu untuk perencanaan, pengajuan, pengelolaan, dan evaluasi kegiatan SPBE sesuai arahan perubahan Kementerian PAN-RB, lengkap dengan dokumentasi terpusat dan kolaborasi tim.",
+      en: "An integrated information system for planning, proposing, managing, and evaluating SPBE activities according to the Ministry of PAN-RB's change directives, complete with centralized documentation and team collaboration.",
+    },
+    impact: {
+      id: "Mengelola perubahan TI end-to-end sesuai arahan PAN-RB.",
+      en: "Managing IT changes end-to-end according to PAN-RB directives.",
+    },
+    year: "2024",
     category: "Web",
     stack: ["BPS", "Information System", "SPBE", "Documentation", "Laravel"],
     image: spbeScreenshot,
-    repoUrl: "https://github.com/pradanain/spbe-bps"
-  }
-];
-
-export const projects: Project[] = [
+    repoUrl: "https://github.com/pradanain/spbe-bps",
+  },
   {
-    title: "SPMB STIS - Seleksi Penerimaan Mahasiswa Baru",
-    description:
-      "Aplikasi web pendukung SPMB STIS (hybrid) untuk verifikasi peserta, absensi, unggah laporan pengawas, serta monitoring panitia lewat pencarian dan unduh laporan.",
-    impact:
-      "Mempercepat verifikasi dan pelaporan pengawasan SPMB dalam satu platform terpusat.",
+    title: {
+      id: "SPMB STIS - Seleksi Penerimaan Mahasiswa Baru",
+      en: "SPMB STIS - New Student Admission Selection",
+    },
+    description: {
+      id: "Aplikasi web pendukung SPMB STIS (hybrid) untuk verifikasi peserta, absensi, unggah laporan pengawas, serta monitoring panitia lewat pencarian dan unduh laporan.",
+      en: "A web application supporting SPMB STIS (hybrid) for participant verification, attendance, uploading invigilator reports, and committee monitoring through search and report downloads.",
+    },
+    impact: {
+      id: "Mempercepat verifikasi dan pelaporan pengawasan SPMB dalam satu platform terpusat.",
+      en: "Accelerates verification and SPMB invigilation reporting in a centralized platform.",
+    },
+    year: "2023",
     category: "Web",
     stack: ["STIS", "Java", "Spring Boot", "Web", "Entrance Exam"],
     image: spmbScreenshot,
-    repoUrl: "https://github.com/pradanain/SPMB-STIS-Java-SpringBoot"
+    repoUrl: "https://github.com/pradanain/SPMB-STIS-Java-SpringBoot",
   },
   {
-    title: "SIGMA STIS - Sistem Informasi Kegiatan Mahasiswa",
-    description:
-      "Aplikasi informasi kegiatan mahasiswa Politeknik Statistika STIS, mencakup kegiatan internal dan eksternal untuk meningkatkan partisipasi.",
-    impact:
-      "Mempermudah akses informasi kegiatan dan mendorong partisipasi mahasiswa.",
+    title: {
+      id: "SIGMA STIS - Sistem Informasi Kegiatan Mahasiswa",
+      en: "SIGMA STIS - Student Activity Information System",
+    },
+    description: {
+      id: "Aplikasi informasi kegiatan mahasiswa Politeknik Statistika STIS, mencakup kegiatan internal dan eksternal untuk meningkatkan partisipasi.",
+      en: "An information application for student activities at Politeknik Statistika STIS, covering internal and external activities to increase participation.",
+    },
+    impact: {
+      id: "Mempermudah akses informasi kegiatan dan mendorong partisipasi mahasiswa.",
+      en: "Facilitates access to activity information and encourages student participation.",
+    },
+    year: "2022",
     category: "Mobile",
     stack: ["STIS", "Java", "Android", "Student Activities"],
     image: sigmaScreenshot,
-    repoUrl: "https://github.com/pradanain/SIGMA-STIS-AndroidApp"
-  }
+    repoUrl: "https://github.com/pradanain/SIGMA-STIS-AndroidApp",
+  },
 ];
+
+function mapProject(record: ProjectRecord, lang: Lang): Project {
+  return {
+    title: record.title[lang],
+    description: record.description[lang],
+    impact: record.impact?.[lang],
+    year: record.year,
+    category: record.category,
+    stack: record.stack,
+    image: record.image,
+    gallery: record.gallery?.map((item) => ({
+      image: item.image,
+      label: item.label[lang],
+    })),
+    demoUrl: record.demoUrl,
+    repoUrl: record.repoUrl,
+  };
+}
+
+export function getProjects(lang: Lang): {
+  featuredProjects: Project[];
+  projects: Project[];
+} {
+  return {
+    featuredProjects: FEATURED_PROJECT_RECORDS.map((item) => mapProject(item, lang)),
+    projects: PROJECT_RECORDS.map((item) => mapProject(item, lang)),
+  };
+}

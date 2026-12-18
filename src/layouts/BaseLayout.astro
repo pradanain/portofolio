@@ -1,26 +1,33 @@
 ---
 import { getImage } from "astro:assets";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
 import "@/styles/global.css";
+import profileImage from "@/assets/images/profile.webp";
+import Footer from "@/components/layout/Footer.astro";
 import Navbar from "@/components/layout/Navbar.astro";
-import profileImage from "@/assets/profile.webp";
+import BackToTop from "@/components/ui/BackToTop.astro";
+import { SITE_CONFIG } from "@/config/site";
+import { getUiStrings } from "@/i18n/ui";
 import { withBase } from "@/lib/withBase";
-import type { Lang } from "@/lib/data";
+import type { Lang } from "@/types/portfolio";
 
 interface Props {
   lang: Lang;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, noindex = false } = Astro.props;
 const isEn = lang === "en";
+const ui = getUiStrings(lang);
 
-const title = isEn
-  ? "Novanni Indi Pradana — Software Developer & Data Engineer"
-  : "Portofolio Novanni Indi Pradana — Software Developer & Data Engineer";
-const description = isEn
-  ? "Personal portfolio of Novanni Indi Pradana — Software Developer & Data Engineer at BPS - Statistics Indonesia."
-  : "Portofolio personal Novanni Indi Pradana — Software Developer & Data Engineer di BPS - Statistics Indonesia.";
+const title = Astro.props.title ?? ui.seo.defaultTitle;
+const ogTitle = Astro.props.title ?? ui.seo.ogTitle;
+const description = Astro.props.description ?? ui.seo.defaultDescription;
 
-const site = Astro.site ?? new URL("https://pradanain.id");
+const site = Astro.site ?? new URL(SITE_CONFIG.defaultSiteUrl);
 const sitePath = site.pathname === "/" ? "" : site.pathname.replace(/\/$/, "");
 const siteUrl = site.toString().replace(/\/$/, "");
 const requestPath = Astro.url?.pathname ?? (isEn ? "/en/" : "/");
@@ -33,84 +40,69 @@ const canonicalPath =
       ? `${sitePath}/`
       : `${sitePath}${requestPath}`;
 
-const ogImage = await getImage({
+const portraitAsset = await getImage({
   src: profileImage,
-  width: 1200,
+  width: 720,
   quality: 85,
-  format: "jpeg",
+  format: "webp",
 });
 
 const canonicalUrl = new URL(canonicalPath, site.origin).href;
 const idUrl = new URL(`${sitePath}/`, site.origin).href;
 const enUrl = new URL(`${sitePath}/en/`, site.origin).href;
 
-const ogImagePath =
-  ogImage.src.startsWith(sitePath) || !sitePath
-    ? ogImage.src
-    : `${sitePath}/${ogImage.src.replace(/^\//, "")}`;
-const ogImageUrl = new URL(ogImagePath, site.origin).href;
-const iconHref = withBase("logo.png");
-const ogImageAlt = isEn
-  ? "Portrait of Novanni Indi Pradana"
-  : "Foto Novanni Indi Pradana";
+const portraitPath =
+  portraitAsset.src.startsWith(sitePath) || !sitePath
+    ? portraitAsset.src
+    : `${sitePath}/${portraitAsset.src.replace(/^\//, "")}`;
+const portraitUrl = new URL(portraitPath, site.origin).href;
+
+const ogCardPath = withBase(isEn ? "og-en.jpg" : "og-id.jpg");
+const ogImageUrl = new URL(ogCardPath, site.origin).href;
+const faviconHref = withBase("favicon-48.png");
+const appleIconHref = withBase("apple-touch-icon.png");
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Novanni Indi Pradana",
+  name: SITE_CONFIG.name,
   url: siteUrl,
-  image: ogImageUrl,
-  jobTitle: "Software Developer & Data Engineer",
+  image: portraitUrl,
+  jobTitle: SITE_CONFIG.jobTitle,
   worksFor: {
     "@type": "Organization",
-    name: "BPS - Statistics Indonesia",
+    name: SITE_CONFIG.organization,
   },
-  sameAs: [
-    "https://www.linkedin.com/in/novanniindipradana",
-    "https://github.com/pradanain",
-    "https://x.com/pradanawae",
-    "https://instagram.com/pradanawae",
-  ],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: SITE_CONFIG.alumniOf,
+  },
+  knowsAbout: SITE_CONFIG.knowsAbout,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: SITE_CONFIG.address.locality,
+    addressRegion: SITE_CONFIG.address.region,
+    addressCountry: SITE_CONFIG.address.country,
+  },
+  sameAs: SITE_CONFIG.sameAs,
 };
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Novanni Indi Pradana",
+  name: SITE_CONFIG.name,
   url: siteUrl,
   description,
   inLanguage: isEn ? "en-US" : "id-ID",
   publisher: {
     "@type": "Person",
-    name: "Novanni Indi Pradana",
+    name: SITE_CONFIG.name,
   },
 };
-
-const skipToMainText = isEn ? "Skip to main content" : "Lewati ke konten utama";
-const backToTopLabel = isEn ? "Back to top" : "Kembali ke atas";
-const currentYear = new Date().getFullYear();
-
-const footerNav = isEn
-  ? [
-      { label: "Home", href: "#beranda" },
-      { label: "Skills", href: "#keahlian" },
-      { label: "Projects", href: "#proyek" },
-      { label: "Experience", href: "#pengalaman" },
-      { label: "Profile", href: "#profil" },
-      { label: "Contact", href: "#kontak" },
-    ]
-  : [
-      { label: "Beranda", href: "#beranda" },
-      { label: "Keahlian", href: "#keahlian" },
-      { label: "Proyek", href: "#proyek" },
-      { label: "Pengalaman", href: "#pengalaman" },
-      { label: "Profil", href: "#profil" },
-      { label: "Kontak", href: "#kontak" },
-    ];
 ---
 
 <!doctype html>
-<html lang={lang} data-ga-id="G-DM214RN0X6">
+<html lang={lang} data-ga-id={SITE_CONFIG.gaId}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -133,51 +125,51 @@ const footerNav = isEn
       })();
     </script>
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DM214RN0X6"></script>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE_CONFIG.gaId}`}></script>
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Novanni Indi Pradana" />
+    <meta name="author" content={SITE_CONFIG.name} />
 
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="id" href={idUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={idUrl} />
-    <meta name="robots" content="index, follow" />
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hreflang="id-ID" href={idUrl} />
+        <link rel="alternate" hreflang="en-US" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={idUrl} />
+      </>
+    )}
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'"
+      content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'"
     />
 
     <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 
-    <link rel="icon" type="image/png" href={iconHref} />
+    <link rel="icon" type="image/png" sizes="48x48" href={faviconHref} />
+    <link rel="apple-touch-icon" sizes="180x180" href={appleIconHref} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content={ogImageAlt} />
-    <meta property="og:site_name" content="Novanni Indi Pradana" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ui.seo.ogImageAlt} />
+    <meta property="og:site_name" content={SITE_CONFIG.name} />
     <meta property="og:locale" content={isEn ? "en_US" : "id_ID"} />
     <meta property="og:locale:alternate" content={isEn ? "id_ID" : "en_US"} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:site" content="@pradanawae" />
-    <meta name="twitter:creator" content="@pradanawae" />
+    <meta name="twitter:site" content={SITE_CONFIG.xHandle} />
+    <meta name="twitter:creator" content={SITE_CONFIG.xHandle} />
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)}></script>
@@ -188,7 +180,7 @@ const footerNav = isEn
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:shadow"
     >
-      {skipToMainText}
+      {ui.layout.skipToMain}
     </a>
 
     <Navbar lang={lang} />
@@ -197,48 +189,9 @@ const footerNav = isEn
       <slot />
     </main>
 
-    <footer class="border-t border-border/60 bg-card/30 py-10">
-      <div class="container flex flex-col items-center gap-6 text-center">
-        <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground" aria-label={isEn ? "Footer navigation" : "Navigasi footer"}>
-          {footerNav.map((item) => (
-            <a href={item.href} class="transition-colors hover:text-foreground">
-              {item.label}
-            </a>
-          ))}
-        </nav>
+    <Footer lang={lang} noindex={noindex} />
+    <BackToTop label={ui.layout.backToTop} />
 
-        <div class="space-y-1 text-xs text-muted-foreground">
-          <p>© {currentYear} Novanni Indi Pradana. All rights reserved.</p>
-          <p>
-            {isEn ? "Built with" : "Dibangun dengan"} <span class="font-medium text-foreground">Astro</span> & <span class="font-medium text-foreground">Tailwind CSS</span>
-          </p>
-        </div>
-      </div>
-    </footer>
-
-    <button
-      type="button"
-      id="back-to-top"
-      aria-label={backToTopLabel}
-      class="fixed bottom-6 right-6 z-50 rounded-full bg-primary p-3 text-primary-foreground shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-4 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:bottom-8 sm:right-8"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="h-5 w-5"
-        aria-hidden="true"
-      >
-        <path d="m18 15-6-6-6 6"></path>
-      </svg>
-    </button>
-
-    <script src="../scripts/site.ts"></script>
+    <script src="../scripts/main.ts"></script>
   </body>
 </html>

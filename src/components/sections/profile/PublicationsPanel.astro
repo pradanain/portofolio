@@ -1,0 +1,50 @@
+---
+import type { Publication } from "@/types/portfolio";
+
+interface Props {
+  publications: Publication[];
+  detailLabel: string;
+}
+
+const { publications, detailLabel } = Astro.props;
+---
+
+<div
+  role="tabpanel"
+  id="panel-publications"
+  aria-labelledby="tab-publications"
+  tabindex="0"
+  data-profile-panel="publications"
+  class="profile-tab-panel hidden"
+>
+  <div class="grid gap-5 md:grid-cols-2">
+    {publications.map((item) => (
+      <article class="interactive-card flex h-full flex-col justify-between gap-4 p-5 sm:p-6">
+        <div class="space-y-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-base font-semibold leading-snug tracking-tight text-foreground">
+              {item.title}
+            </h3>
+            <span class="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground">{item.year}</span>
+          </div>
+          <p class="text-xs font-medium text-primary/90">{item.platform}</p>
+          {item.summary ? (
+            <p class="text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+          ) : null}
+        </div>
+
+        <div class="border-t border-border/60 pt-3">
+          <a
+            href={item.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-primary"
+          >
+            <span>{detailLabel}</span>
+            <span aria-hidden="true" class="text-xs">↗</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>

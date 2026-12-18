@@ -1,33 +1,51 @@
 import type { ImageMetadata } from "astro";
+import type { Education, Lang, LocalizedText } from "@/types/portfolio";
 
 import logoStis from "@/assets/logos/logo-stis.webp";
 import logoSman from "@/assets/logos/logo-sman-1-kendal.webp";
 
-export type Education = {
+type EducationRecord = {
   school: string;
-  program: string;
+  program: LocalizedText;
   period: string;
-  description: string;
-  gpa?: string;
+  description: LocalizedText;
+  gpa?: LocalizedText;
   logo: ImageMetadata;
   url?: string;
 };
 
-export const education: Education[] = [
+const EDUCATION_RECORDS: EducationRecord[] = [
   {
     school: "Politeknik Statistika STIS",
-    program: "D-IV Komputasi Statistik",
+    program: { id: "D-IV Komputasi Statistik", en: "D-IV Statistical Computing" },
     period: "2020 - 2024",
-    description:
-      "Konsentrasi pada data engineering, statistik terapan, dan pengembangan aplikasi.",
-    gpa: "IPK: 3.71 (Cum Laude)",
-    logo: logoStis
+    description: {
+      id: "Konsentrasi pada data engineering, statistik terapan, dan pengembangan aplikasi.",
+      en: "Concentrated on data engineering, applied statistics, and application development.",
+    },
+    gpa: { id: "IPK: 3.71 (Cum Laude)", en: "GPA: 3.71 (Cum Laude)" },
+    logo: logoStis,
   },
   {
     school: "SMA Negeri 1 Kendal",
-    program: "MIPA",
+    program: { id: "MIPA", en: "Science and Mathematics" },
     period: "2016 - 2019",
-    description: "Fokus pada matematika, sains, dan penguatan dasar analitis.",
-    logo: logoSman
-  }
+    description: {
+      id: "Fokus pada matematika, sains, dan penguatan dasar analitis.",
+      en: "Focused on mathematics, science, and strengthening analytical foundations.",
+    },
+    logo: logoSman,
+  },
 ];
+
+export function getEducation(lang: Lang): Education[] {
+  return EDUCATION_RECORDS.map((item) => ({
+    school: item.school,
+    program: item.program[lang],
+    period: item.period,
+    description: item.description[lang],
+    gpa: item.gpa?.[lang],
+    logo: item.logo,
+    url: item.url,
+  }));
+}

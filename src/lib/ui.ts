@@ -2,31 +2,32 @@ type ClassValue = string | false | null | undefined;
 
 export const cx = (...values: ClassValue[]) => values.filter(Boolean).join(" ");
 
-type ButtonVariant = "default" | "outline" | "secondary";
+type ButtonVariant = "default" | "outline" | "secondary" | "ghost";
 type ButtonSize = "default" | "sm" | "lg" | "icon";
 type BadgeVariant = "default" | "secondary" | "outline";
 
 const BUTTON_BASE =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-background";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-background";
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
-  default: "bg-primary text-primary-foreground hover:bg-primary/90",
+  default: "bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/90 active:scale-[0.99]",
   outline:
-    "border border-input bg-background hover:bg-secondary hover:text-secondary-foreground",
-  secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+    "border border-border bg-card/70 backdrop-blur-xs text-foreground hover:border-primary/40 hover:bg-primary/[0.06]",
+  secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+  ghost: "bg-transparent text-muted-foreground hover:bg-secondary/80 hover:text-foreground",
 };
 
 const BUTTON_SIZES: Record<ButtonSize, string> = {
   default: "h-10 px-4 py-2",
-  sm: "h-9 px-3",
-  lg: "h-11 px-6",
-  icon: "h-10 w-10"
+  sm: "h-8.5 px-3.5 text-xs",
+  lg: "h-11 px-5",
+  icon: "h-9 w-9",
 };
 
 export function buttonClass({
   variant = "default",
   size = "default",
-  className
+  className,
 }: {
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -36,40 +37,20 @@ export function buttonClass({
 }
 
 const BADGE_BASE =
-  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors";
+  "inline-flex items-center rounded-lg border px-2.5 py-0.5 text-xs font-medium transition-colors";
 
 const BADGE_VARIANTS: Record<BadgeVariant, string> = {
-  default: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
-  secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
-  outline: "border-border/80 dark:border-border/60 bg-transparent text-foreground hover:bg-secondary/80"
+  default: "border-transparent bg-primary/10 text-primary",
+  secondary: "border-transparent bg-secondary text-secondary-foreground",
+  outline: "border-border/80 bg-background/60 text-muted-foreground",
 };
 
 export function badgeClass({
   variant = "default",
-  className
+  className,
 }: {
   variant?: BadgeVariant;
   className?: string;
 } = {}) {
   return cx(BADGE_BASE, BADGE_VARIANTS[variant], className);
 }
-
-export function cardClass(className?: string) {
-  return cx(
-    "rounded-xl border border-border/80 dark:border-border/60 bg-card text-card-foreground shadow-soft",
-    className
-  );
-}
-
-export function bentoCardClass(className?: string) {
-  return cx(
-    "bento-card group focus-within:ring-2 focus-within:ring-primary/40 reveal-on-scroll",
-    className
-  );
-}
-
-export const cardHeaderClass = "flex flex-col space-y-1.5 p-6";
-export const cardTitleClass = "text-lg font-semibold leading-none tracking-tight";
-export const cardDescriptionClass = "text-sm text-muted-foreground";
-export const cardContentClass = "p-6 pt-0";
-export const cardFooterClass = "flex items-center p-6 pt-0";

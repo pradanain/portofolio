@@ -1,11 +1,20 @@
 ---
+import { getUiStrings } from "@/i18n/ui";
 import { buttonClass } from "@/lib/ui";
+import type { Lang } from "@/types/portfolio";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "id" } = Astro.props;
+const ui = getUiStrings(lang).layout;
 ---
 
 <button
   type="button"
-  class={buttonClass({ variant: "outline", size: "icon" })}
-  aria-label="Toggle theme"
+  class={buttonClass({ variant: "ghost", size: "icon" })}
+  aria-label={ui.toggleTheme}
   data-theme-toggle
 >
   <svg

@@ -1,0 +1,185 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@/components/ui/Icon.astro";
+import ImageGallery from "@/components/ui/ImageGallery.astro";
+import Modal from "@/components/ui/Modal.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { getSectionId } from "@/config/navigation";
+import { getUiStrings } from "@/i18n/ui";
+import { getLangFromUrl, getPortfolioData } from "@/lib/data";
+import { badgeClass, buttonClass } from "@/lib/ui";
+import { withBase } from "@/lib/withBase";
+import type { Lang } from "@/types/portfolio";
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang = Astro.props.lang || getLangFromUrl(Astro.url);
+const ui = getUiStrings(lang).speaking;
+const { speaking } = getPortfolioData(lang);
+---
+
+{speaking.length > 0 && (
+  <section id={getSectionId("speaking", lang)} class="section section-muted">
+    <div class="container space-y-10">
+      <SectionHeader title={ui.title} subtitle={ui.subtitle} />
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {speaking.map((session) => {
+          const photos = session.photos ?? [];
+          const hasPhotos = photos.length > 0;
+          const hasGallery = photos.length > 1;
+          const certHref = session.certificateUrl
+            ? session.certificateUrl.startsWith("http")
+              ? session.certificateUrl
+              : withBase(session.certificateUrl)
+            : null;
+          const galleryItems = photos.map((photo, pIdx) => ({
+            image: photo,
+            label: `${session.title} (${pIdx + 1}/${photos.length})`,
+            alt: `${session.title} — ${pIdx + 1}`,
+          }));
+
+          return (
+            <div class="h-full" data-modal-scope>
+              <article class="interactive-card group flex h-full flex-col justify-between reveal-on-scroll">
+                <div>
+                  {hasPhotos ? (
+                    <div class="p-2.5 pb-0">
+                      <button
+                        type="button"
+                        data-modal-open
+                        class="relative block w-full overflow-hidden rounded-xl border border-border/60 bg-secondary/40 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        aria-label={`${ui.viewPhotos}: ${session.title}`}
+                      >
+                        <Image
+                          src={photos[0]}
+                          alt={session.title}
+                          class="aspect-[16/9] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                          widths={[640, Math.min(960, photos[0].width)]}
+                          sizes="(max-width: 768px) 92vw, 540px"
+                          quality={88}
+                          format="webp"
+                          loading="lazy"
+                        />
+                        <span class="absolute left-2.5 top-2.5 rounded-lg glass-panel px-2.5 py-1 text-[11px] font-medium text-foreground shadow-xs">
+                          {session.role}
+                        </span>
+                        <span class="absolute right-2.5 top-2.5 rounded-lg glass-panel px-2.5 py-1 font-mono text-[11px] font-medium text-foreground shadow-xs">
+                          {session.period}
+                        </span>
+                        {hasGallery ? (
+                          <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-lg glass-panel px-2.5 py-1 text-[11px] font-medium text-foreground shadow-xs">
+                            <Icon name="gallery" class="h-3 w-3" />
+                            <span>{photos.length} {ui.photosUnit}</span>
+                          </span>
+                        ) : null}
+                      </button>
+                    </div>
+                  ) : null}
+
+                  <div class="space-y-2.5 p-5 pb-3 sm:p-6 sm:pb-3">
+                    {!hasPhotos ? (
+                      <div class="flex items-start justify-between gap-3">
+                        <span class={badgeClass({ variant: "default" })}>{session.role}</span>
+                        <span class="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground">{session.period}</span>
+                      </div>
+                    ) : null}
+                    <h3 class="text-lg font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary">
+                      {session.title}
+                    </h3>
+                    <p class="text-xs text-muted-foreground">
+                      {session.organizer}{session.location ? ` · ${session.location}` : ""}
+                    </p>
+                    <p class="text-sm leading-relaxed text-muted-foreground">{session.summary}</p>
+                  </div>
+                </div>
+
+                <div class="space-y-3 p-5 pt-2 sm:p-6 sm:pt-2">
+                  <div class="flex flex-wrap gap-1.5">
+                    {session.topics.map((topic) => (
+                      <span class={badgeClass({ variant: "outline" })}>{topic}</span>
+                    ))}
+                  </div>
+                  {(hasPhotos || certHref || session.url) ? (
+                    <div class="flex flex-wrap items-center gap-2 border-t border-border/60 pt-3">
+                      {hasPhotos ? (
+                        <button
+                          type="button"
+                          data-modal-open
+                          class={buttonClass({ size: "sm", variant: "secondary" })}
+                        >
+                          <Icon name="image" class="h-3.5 w-3.5" />
+                          <span>{ui.viewPhotos}</span>
+                        </button>
+                      ) : null}
+                      {certHref ? (
+                        <a
+                          href={certHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class={buttonClass({ size: "sm", variant: "outline" })}
+                        >
+                          <span>{ui.viewCert}</span>
+                          <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
+                        </a>
+                      ) : null}
+                      {session.url ? (
+                        <a
+                          href={session.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class={buttonClass({ size: "sm", variant: "outline" })}
+                        >
+                          <span>{ui.viewMaterial}</span>
+                          <span aria-hidden="true" class="text-xs">↗</span>
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
+              </article>
+
+              {hasPhotos ? (
+                <Modal
+                  title={session.title}
+                  badge={session.role}
+                  period={session.period}
+                  closeLabel={ui.closeModal}
+                  bodyClass="max-h-[78vh] space-y-4 overflow-y-auto p-5 sm:p-6"
+                >
+                  {hasGallery ? (
+                    <ImageGallery
+                      items={galleryItems}
+                      prevLabel={ui.prevPhoto}
+                      nextLabel={ui.nextPhoto}
+                      maxWidth={1200}
+                      thumbWidth={280}
+                    />
+                  ) : (
+                    <div class="overflow-hidden rounded-xl border border-border/70 bg-secondary/30">
+                      <Image
+                        src={photos[0]}
+                        alt={session.title}
+                        width={Math.min(1200, photos[0].width)}
+                        quality={82}
+                        format="webp"
+                        loading="lazy"
+                        class="max-h-[65vh] w-full bg-background/40 object-contain"
+                      />
+                    </div>
+                  )}
+
+                  <p class="text-sm leading-relaxed text-muted-foreground">
+                    {session.summary}
+                  </p>
+                </Modal>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+)}

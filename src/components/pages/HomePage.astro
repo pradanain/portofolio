@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import WhatIDo from "@/components/sections/WhatIDo.astro";
+import Projects from "@/components/sections/Projects.astro";
+import Experience from "@/components/sections/Experience.astro";
+import Speaking from "@/components/sections/Speaking.astro";
+import ProfileTabs from "@/components/sections/ProfileTabs.astro";
+import Contact from "@/components/sections/Contact.astro";
+import type { Lang } from "@/types/portfolio";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<BaseLayout lang={lang}>
+  <Hero lang={lang} />
+  <WhatIDo lang={lang} />
+  <Projects lang={lang} />
+  <Experience lang={lang} />
+  <Speaking lang={lang} />
+  <ProfileTabs lang={lang} />
+  <Contact lang={lang} />
+</BaseLayout>

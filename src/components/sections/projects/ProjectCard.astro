@@ -1,0 +1,257 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@/components/ui/Icon.astro";
+import ImageGallery from "@/components/ui/ImageGallery.astro";
+import Modal from "@/components/ui/Modal.astro";
+import { getUiStrings } from "@/i18n/ui";
+import { badgeClass, buttonClass } from "@/lib/ui";
+import type { Lang, Project } from "@/types/portfolio";
+
+interface Props {
+  project: Project;
+  lang?: Lang;
+}
+
+const { project, lang = "id" } = Astro.props;
+const ui = getUiStrings(lang).projects;
+
+const visibleStack = project.stack?.slice(0, 5) ?? [];
+const remainingStack = project.stack ? project.stack.length - visibleStack.length : 0;
+
+const galleryItems = project.gallery?.length
+  ? project.gallery.map((item) => ({
+      image: item.image,
+      label: item.label,
+      alt: `${project.title} — ${item.label}`,
+    }))
+  : project.image
+    ? [{ image: project.image, label: project.title, alt: `Preview ${project.title}` }]
+    : [];
+
+const hasGallery = galleryItems.length > 1;
+---
+
+<article class="interactive-card group flex h-full flex-col reveal-on-scroll">
+  <div class="p-2.5 pb-0">
+    {project.image ? (
+      <button
+        type="button"
+        data-modal-open
+        class="relative block w-full overflow-hidden rounded-xl border border-border/60 bg-secondary/50 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        aria-label={`${ui.details}: ${project.title}`}
+      >
+        <Image
+          src={project.image}
+          alt={`Preview ${project.title}`}
+          class="aspect-[16/9] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          widths={[640, 960, Math.min(1600, project.image.width)]}
+          sizes="(max-width: 768px) 92vw, 560px"
+          quality={92}
+          format="webp"
+          loading="lazy"
+        />
+        {project.year ? (
+          <span class="absolute left-2.5 top-2.5 rounded-lg glass-panel px-2.5 py-1 font-mono text-[11px] font-medium text-foreground shadow-xs">
+            {project.year}
+          </span>
+        ) : null}
+        <span class="absolute right-2.5 top-2.5 rounded-lg glass-panel px-2.5 py-1 text-[11px] font-medium text-foreground shadow-xs">
+          {project.category}
+        </span>
+        {hasGallery ? (
+          <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-lg glass-panel px-2.5 py-1 text-[11px] font-medium text-foreground shadow-xs">
+            <Icon name="gallery" class="h-3 w-3" />
+            <span>{galleryItems.length} {ui.screens}</span>
+          </span>
+        ) : null}
+        <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg glass-panel px-2.5 py-1 text-[11px] font-medium text-foreground opacity-0 shadow-xs transition-opacity duration-200 group-hover:opacity-100">
+          <Icon name="expand" class="h-3.5 w-3.5" />
+          <span>{ui.details}</span>
+        </span>
+      </button>
+    ) : (
+      <div class="relative flex aspect-[16/9] items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-linear-to-br from-primary/[0.08] via-secondary/40 to-accent/[0.08] px-6 text-center">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-dot-grid opacity-55"></div>
+        <div class="relative flex flex-col items-center gap-2">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 bg-background/85 text-primary shadow-xs">
+            <Icon name="image" class="h-[18px] w-[18px]" />
+          </span>
+          <span class="text-xs font-medium text-muted-foreground">{ui.placeholder}</span>
+        </div>
+        {project.year ? (
+          <span class="absolute left-2.5 top-2.5 rounded-lg glass-panel px-2.5 py-1 font-mono text-[11px] font-medium text-foreground shadow-xs">
+            {project.year}
+          </span>
+        ) : null}
+        <span class="absolute right-2.5 top-2.5 rounded-lg glass-panel px-2.5 py-1 text-[11px] font-medium text-foreground shadow-xs">
+          {project.category}
+        </span>
+        {hasGallery ? (
+          <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-lg glass-panel px-2.5 py-1 text-[11px] font-medium text-foreground shadow-xs">
+            <Icon name="gallery" class="h-3 w-3" />
+            <span>{galleryItems.length} {ui.screens}</span>
+          </span>
+        ) : null}
+      </div>
+    )}
+  </div>
+
+  <div class="flex flex-1 flex-col gap-4 p-5 sm:p-6">
+    <div class="space-y-2">
+      <h3 class="text-lg font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary">
+        {project.title}
+      </h3>
+      <p class="text-sm leading-relaxed text-muted-foreground">
+        {project.description}
+      </p>
+    </div>
+
+    {project.impact ? (
+      <div class="rounded-xl border border-primary/15 bg-primary/[0.05] px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+        <span class="font-semibold text-foreground">{ui.impact}:</span> {project.impact}
+      </div>
+    ) : null}
+
+    <div class="mt-auto space-y-4 pt-1">
+      <div class="flex flex-wrap gap-1.5">
+        {visibleStack.map((item) => (
+          <span class={badgeClass({ variant: "outline" })}>{item}</span>
+        ))}
+        {remainingStack > 0 ? (
+          <span class={badgeClass({ variant: "secondary" })}>+{remainingStack}</span>
+        ) : null}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 border-t border-border/60 pt-4">
+        <button
+          type="button"
+          data-modal-open
+          class={buttonClass({ size: "sm", variant: "secondary" })}
+        >
+          <Icon name="eye" class="h-3.5 w-3.5" />
+          <span>{ui.details}</span>
+        </button>
+
+        {project.demoUrl ? (
+          <a
+            href={project.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ga-event="project_click"
+            data-ga-location="projects"
+            data-ga-project={project.title}
+            data-ga-type="demo"
+            class={buttonClass({ size: "sm", variant: "default" })}
+          >
+            <span>Live Demo</span>
+            <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
+          </a>
+        ) : null}
+
+        {project.repoUrl ? (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ga-event="project_click"
+            data-ga-location="projects"
+            data-ga-project={project.title}
+            data-ga-type="repo"
+            class={buttonClass({ size: "sm", variant: "outline" })}
+          >
+            <span>GitHub</span>
+            <Icon name="arrow-right" class="h-3.5 w-3.5" />
+          </a>
+        ) : null}
+      </div>
+    </div>
+  </div>
+</article>
+
+<Modal
+  title={project.title}
+  badge={project.category}
+  period={project.year}
+  closeLabel={ui.closeModal}
+>
+  {hasGallery ? (
+    <ImageGallery
+      items={galleryItems}
+      prevLabel={ui.prevSlide}
+      nextLabel={ui.nextSlide}
+      tallMode={true}
+    />
+  ) : project.image ? (
+    <div class="overflow-hidden rounded-xl border border-border/70 bg-secondary/30">
+      <Image
+        src={project.image}
+        alt={`Preview ${project.title}`}
+        widths={[960, Math.min(1920, project.image.width)]}
+        sizes="(max-width: 768px) 95vw, 900px"
+        quality={92}
+        format="webp"
+        loading="lazy"
+        class="h-auto w-full object-contain"
+      />
+    </div>
+  ) : null}
+
+  <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+    {project.description}
+  </p>
+
+  {project.impact ? (
+    <div class="rounded-xl border border-primary/15 bg-primary/[0.06] px-4 py-3 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+      <span class="font-semibold text-foreground">{ui.impact}:</span> {project.impact}
+    </div>
+  ) : null}
+
+  {project.stack?.length ? (
+    <div class="space-y-2">
+      <p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        {ui.techStack}
+      </p>
+      <div class="flex flex-wrap gap-1.5">
+        {project.stack.map((item) => (
+          <span class={badgeClass({ variant: "outline" })}>{item}</span>
+        ))}
+      </div>
+    </div>
+  ) : null}
+
+  {project.repoUrl || project.demoUrl ? (
+    <div class="flex flex-wrap items-center gap-2.5 border-t border-border/70 pt-4">
+      {project.demoUrl ? (
+        <a
+          href={project.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ga-event="project_click"
+          data-ga-location="project_modal"
+          data-ga-project={project.title}
+          data-ga-type="demo"
+          class={buttonClass({ size: "default", variant: "default" })}
+        >
+          <span>Live Demo</span>
+          <Icon name="arrow-up-right" class="h-4 w-4" />
+        </a>
+      ) : null}
+
+      {project.repoUrl ? (
+        <a
+          href={project.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ga-event="project_click"
+          data-ga-location="project_modal"
+          data-ga-project={project.title}
+          data-ga-type="repo"
+          class={buttonClass({ size: "default", variant: "outline" })}
+        >
+          <span>GitHub</span>
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      ) : null}
+    </div>
+  ) : null}
+</Modal>

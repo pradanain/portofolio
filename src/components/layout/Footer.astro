@@ -1,0 +1,33 @@
+---
+import { getNavItems } from "@/config/navigation";
+import { SITE_CONFIG } from "@/config/site";
+import { getUiStrings } from "@/i18n/ui";
+import type { Lang } from "@/types/portfolio";
+
+interface Props {
+  lang: Lang;
+  noindex?: boolean;
+}
+
+const { lang, noindex = false } = Astro.props;
+const ui = getUiStrings(lang);
+const footerNav = getNavItems(lang, noindex);
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-border/70 bg-card/40 py-10">
+  <div class="container flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+    <div class="space-y-1 text-xs text-muted-foreground">
+      <p class="font-medium text-foreground">{SITE_CONFIG.name}</p>
+      <p>© {currentYear} · {SITE_CONFIG.locationDisplay[lang]}</p>
+    </div>
+
+    <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground" aria-label={ui.layout.footerNavLabel}>
+      {footerNav.map((item) => (
+        <a href={item.href} class="transition-colors hover:text-foreground">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</footer>

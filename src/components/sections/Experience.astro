@@ -1,109 +1,86 @@
 ---
 import { Image } from "astro:assets";
-import {
-  badgeClass,
-  bentoCardClass,
-  cardClass,
-  cardContentClass,
-  cardHeaderClass,
-  cardTitleClass,
-  cx
-} from "@/lib/ui";
-
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { getSectionId } from "@/config/navigation";
+import { getUiStrings } from "@/i18n/ui";
 import { getLangFromUrl, getPortfolioData } from "@/lib/data";
+import { badgeClass } from "@/lib/ui";
+import type { Lang } from "@/types/portfolio";
 
 interface Props {
-  lang?: "id" | "en";
+  lang?: Lang;
 }
 
 const lang = Astro.props.lang || getLangFromUrl(Astro.url);
-const isEn = lang === "en";
-const data = getPortfolioData(lang);
-
-
-const { experiences } = data;
-const sectionTitle = isEn ? "Experience" : "Pengalaman";
-const sectionDesc = isEn 
-  ? "Professional roles and key contributions." 
-  : "Peran profesional dan kontribusi utama.";
+const ui = getUiStrings(lang).experience;
+const { experiences } = getPortfolioData(lang);
 ---
 
-<section id="pengalaman" class="section">
-  <div aria-hidden="true" class="section-bg">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.08),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,0.08),transparent_40%)]"></div>
-  </div>
+<section id={getSectionId("experience", lang)} class="section">
+  <div class="container space-y-10">
+    <SectionHeader title={ui.title} subtitle={ui.subtitle} />
 
-  <div class="container relative space-y-10">
-    <div class="mx-auto max-w-2xl space-y-3 text-center">
-      <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{sectionTitle}</h2>
-      <p class="text-base leading-relaxed text-muted-foreground md:text-lg">
-        {sectionDesc}
-      </p>
-    </div>
-
-    <div class="space-y-6 ml-1.5 sm:ml-0">
+    <div class="relative space-y-5 before:absolute before:top-3 before:bottom-3 before:left-[11px] sm:before:left-[15px] before:w-px before:bg-linear-to-b before:from-primary/50 before:via-border before:to-transparent">
       {experiences.map((exp, idx) => (
-        <div class="relative pl-8">
-          <div aria-hidden="true" class="absolute bottom-0 left-3 top-0 w-px bg-border/80"></div>
-          <div aria-hidden="true" class="absolute left-2.25 top-8 h-3 w-3 rounded-full bg-primary ring-4 ring-background"></div>
+        <div class="relative pl-7 sm:pl-12">
+          <span
+            aria-hidden="true"
+            class={`absolute left-[5px] sm:left-[9px] top-7 h-3.5 w-3.5 rounded-full border-2 border-primary bg-background ring-4 ring-background ${idx === 0 ? "shadow-[0_0_0_4px_hsl(var(--primary)/0.15)]" : ""}`}
+          ></span>
 
-          <article class={bentoCardClass()}>
-            <div class={cx(cardHeaderClass, "space-y-3")}>
-              <div class="flex flex-wrap items-start justify-between gap-3">
-                <div class="flex min-w-0 items-center gap-3">
-                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-secondary">
-                    <Image
-                      src={exp.logo}
-                      alt={`${exp.company} logo`}
-                      class="h-6 w-6 object-contain"
-                      width={96}
-                      quality={82}
-                      format="webp"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  <div class="min-w-0">
-                    <h3 class={cx(cardTitleClass, "line-clamp-2 sm:truncate")}>{exp.company}</h3>
-
-                    <p class="mt-1 text-sm text-muted-foreground">
-                      <span class="font-medium text-foreground">{exp.role}</span>
-                      <span class="text-muted-foreground"> · {exp.employmentType}</span>
-                    </p>
-                  </div>
+          <article class="interactive-card reveal-on-scroll space-y-4 p-5 sm:p-6">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div class="flex min-w-0 items-start gap-3.5">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-background p-1.5 shadow-2xs">
+                  <Image
+                    src={exp.logo}
+                    alt={`${exp.company} logo`}
+                    class="h-7 w-7 object-contain"
+                    width={96}
+                    quality={82}
+                    format="webp"
+                    loading="lazy"
+                  />
                 </div>
 
-                <span class={badgeClass({ variant: "secondary", className: "shrink-0 rounded-full" })}>
-                  {exp.period}
-                </span>
+                <div class="min-w-0 space-y-0.5">
+                  <h3 class="text-base font-semibold tracking-tight text-foreground sm:text-lg">
+                    {exp.role}
+                  </h3>
+                  <p class="text-sm text-muted-foreground">
+                    <span class="font-medium text-foreground/85">{exp.company}</span> · {exp.employmentType}
+                  </p>
+                  <p class="text-xs text-muted-foreground">{exp.location}</p>
+                </div>
               </div>
 
-              <p class="text-sm text-muted-foreground">{exp.location}</p>
+              <span class="self-start shrink-0 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+                {exp.period}
+              </span>
             </div>
 
-            <div class={cx(cardContentClass, "space-y-4")}>
-              {exp.summary ? <p class="text-sm leading-relaxed text-foreground">{exp.summary}</p> : null}
+            {exp.summary ? (
+              <p class="text-sm leading-relaxed text-foreground/90">{exp.summary}</p>
+            ) : null}
 
-              {exp.highlights?.length ? (
-                <ul class="space-y-2 pl-5 text-sm text-muted-foreground">
-                  {exp.highlights.map((item) => (
-                    <li class="list-disc leading-relaxed">{item}</li>
-                  ))}
-                </ul>
-              ) : null}
+            {exp.highlights?.length ? (
+              <ul class="space-y-2 text-sm text-muted-foreground">
+                {exp.highlights.map((item) => (
+                  <li class="flex items-start gap-2.5 leading-relaxed">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
 
-              {exp.tech?.length ? (
-                <div class="flex flex-wrap gap-2 pt-1">
-                  {exp.tech.map((tech) => (
-                    <span class={badgeClass({ variant: "outline", className: "rounded-full" })}>
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
-
-              <div class="pt-1 text-xs text-muted-foreground">{String(idx + 1).padStart(2, "0")}</div>
-            </div>
+            {exp.tech?.length ? (
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                {exp.tech.map((tech) => (
+                  <span class={badgeClass({ variant: "outline" })}>{tech}</span>
+                ))}
+              </div>
+            ) : null}
           </article>
         </div>
       ))}

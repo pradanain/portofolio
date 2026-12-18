@@ -63,5 +63,16 @@ export default defineConfig({
     }
   },
 
-  integrations: [sitemap()]
+  integrations: [
+    sitemap({
+      filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404.html'),
+      i18n: {
+        defaultLocale: 'id',
+        locales: {
+          id: 'id-ID',
+          en: 'en-US'
+        }
+      }
+    })
+  ]
 });

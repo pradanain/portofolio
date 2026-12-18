@@ -1,0 +1,30 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  listId: string;
+  showAllText: string;
+  showLessText: string;
+  wrapperClass?: string;
+  wrapperAttributes?: Record<string, string>;
+}
+
+const {
+  listId,
+  showAllText,
+  showLessText,
+  wrapperClass = "pt-6 flex justify-center",
+  wrapperAttributes = {},
+} = Astro.props;
+---
+
+<div class={wrapperClass} {...wrapperAttributes}>
+  <button
+    type="button"
+    data-expand-button={listId}
+    class="inline-flex items-center gap-2 rounded-xl border border-border bg-card/80 px-5 py-2.5 text-sm font-medium text-foreground shadow-2xs backdrop-blur-xs transition-all hover:border-primary/40 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+  >
+    <span data-original-text={showAllText} data-expanded-text={showLessText}>{showAllText}</span>
+    <Icon name="chevron-down" class="h-4 w-4 transition-transform duration-200" />
+  </button>
+</div>

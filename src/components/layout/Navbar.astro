@@ -1,7 +1,15 @@
 ---
+import { Image } from "astro:assets";
+import navLogo from "@/assets/logos/logo-nav.png";
+import Icon from "@/components/ui/Icon.astro";
 import ThemeToggle from "@/components/ui/ThemeToggle.astro";
+import { getNavItems, getSectionId } from "@/config/navigation";
+import { SITE_CONFIG } from "@/config/site";
+import { getUiStrings } from "@/i18n/ui";
+import { getLangFromUrl } from "@/lib/data";
 import { buttonClass } from "@/lib/ui";
-import { getLangFromUrl, type Lang } from "@/lib/data";
+import { withBase } from "@/lib/withBase";
+import type { Lang } from "@/types/portfolio";
 
 interface Props {
   lang?: Lang;
@@ -9,49 +17,44 @@ interface Props {
 
 const lang = Astro.props.lang || getLangFromUrl(Astro.url);
 const isEn = lang === "en";
+const isNotFound = Astro.url.pathname.includes("404");
+const ui = getUiStrings(lang).layout;
 
-const navItemsId = [
-  { label: "Beranda", href: "#beranda" },
-  { label: "Keahlian", href: "#keahlian" },
-  { label: "Proyek", href: "#proyek" },
-  { label: "Pengalaman", href: "#pengalaman" },
-  { label: "Profil", href: "#profil" },
-  { label: "Kontak", href: "#kontak" }
-];
-
-const navItemsEn = [
-  { label: "Home", href: "#beranda" },
-  { label: "Skills", href: "#keahlian" },
-  { label: "Projects", href: "#proyek" },
-  { label: "Experience", href: "#pengalaman" },
-  { label: "Profile", href: "#profil" },
-  { label: "Contact", href: "#kontak" }
-];
-
-const navItems = isEn ? navItemsEn : navItemsId;
-const sectionIds = navItems.map((item) => item.href.replace("#", ""));
+const navItems = getNavItems(lang, isNotFound);
+const sectionIds = navItems.map((item) => item.id);
+const brandHref = isNotFound
+  ? withBase(isEn ? "en/" : "")
+  : `#${getSectionId("home", lang)}`;
+const langSwitchHref = withBase(isEn ? "" : "en/");
 ---
 
 <header
-  class="sticky top-0 z-40 w-full border-b border-border/60 bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/60 transition-colors duration-500 ease-in-out"
+  class="sticky top-0 z-40 w-full border-b border-border/60 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75"
   data-navbar
   data-section-ids={JSON.stringify(sectionIds)}
   data-scroll-offset="88"
 >
-  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-border to-transparent"></div>
-  <div id="scroll-progress" aria-hidden="true" class="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-primary will-change-transform z-50"></div>
-
-  <div class="container flex h-16 items-center gap-3">
+  <div id="scroll-progress" aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-linear-to-r from-primary to-accent will-change-transform"></div>
+  <div class="container flex h-16 items-center justify-between gap-3">
     <a
-      href="#beranda"
-      class="group inline-flex items-center gap-2 rounded-lg px-2 py-1 text-sm font-semibold tracking-[0.2em] uppercase text-foreground transition hover:bg-secondary/60 focus:outline-none focus:ring-2 focus:ring-primary/40"
-      aria-label={isEn ? "Back to Home" : "Kembali ke Beranda"}
+      href={brandHref}
+      class="inline-flex items-center gap-2.5 rounded-lg py-1 pr-2 text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      aria-label={ui.backToHome}
     >
-      <span class="hidden sm:inline">novanniindipradana</span>
-      <span class="sm:hidden">nip</span>
+      <Image
+        src={navLogo}
+        alt=""
+        widths={[64, 96]}
+        sizes="32px"
+        quality={95}
+        format="webp"
+        loading="eager"
+        class="h-8 w-8 rounded-lg object-cover border border-border/60"
+      />
+      <span class="hidden sm:inline">{SITE_CONFIG.name}</span>
     </a>
 
-    <nav class="hidden flex-1 items-center justify-center gap-1 lg:flex" aria-label={isEn ? "Main navigation" : "Navigasi utama"}>
+    <nav class="hidden items-center gap-0.5 lg:flex" aria-label={ui.mainNavLabel}>
       {navItems.map((item) => (
         <a href={item.href} class="nav-link" data-nav-link>
           {item.label}
@@ -59,81 +62,64 @@ const sectionIds = navItems.map((item) => item.href.replace("#", ""));
       ))}
     </nav>
 
-    <div class="ml-auto flex items-center gap-2">
-      <button
-        type="button"
+    <div class="flex items-center gap-1.5">
+      <a
+        href={langSwitchHref}
         id="lang-toggle"
-        class={buttonClass({ variant: "outline", size: "icon" })}
-        aria-label={isEn ? "Switch to Indonesian" : "Ganti ke Bahasa Inggris"}
-        title={isEn ? "Switch to Indonesian" : "Ganti ke Bahasa Inggris"}
+        data-current-lang={lang}
+        class={buttonClass({ variant: "ghost", size: "sm", className: "h-9 px-2.5 gap-1 font-mono text-xs" })}
+        aria-label={ui.switchLangLabel}
+        title={ui.switchLangTitle}
       >
-        <span class="text-[11px] font-bold tracking-wider" id="lang-text">{isEn ? "EN" : "ID"}</span>
-      </button>
-      <ThemeToggle />
+        <span class={isEn ? "text-muted-foreground/60" : "font-semibold text-foreground"}>ID</span>
+        <span aria-hidden="true" class="text-muted-foreground/40">/</span>
+        <span class={isEn ? "font-semibold text-foreground" : "text-muted-foreground/60"}>EN</span>
+      </a>
+      <ThemeToggle lang={lang} />
 
       <div class="lg:hidden">
         <button
           type="button"
-          class={buttonClass({ variant: "outline", size: "icon" })}
-          aria-label={isEn ? "Open menu" : "Buka menu"}
+          class={buttonClass({ variant: "ghost", size: "icon" })}
+          aria-label={ui.openMenu}
           data-mobile-nav-open
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="h-4 w-4"
-            aria-hidden="true"
-          >
-            <path d="M4 5h16"></path>
-            <path d="M4 12h16"></path>
-            <path d="M4 19h16"></path>
-          </svg>
+          <Icon name="menu" class="h-4 w-4" />
         </button>
 
         <dialog class="mobile-nav-dialog" data-mobile-nav>
           <div class="mobile-nav-panel">
-            <div class="flex items-center justify-between gap-4">
-              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                novanniindipradana
-              </p>
+            <div class="flex items-center justify-between border-b border-border/70 pb-4">
+              <div class="flex items-center gap-2.5">
+                <Image
+                  src={navLogo}
+                  alt=""
+                  widths={[64, 96]}
+                  sizes="32px"
+                  quality={95}
+                  format="webp"
+                  class="h-8 w-8 rounded-lg object-cover border border-border/60"
+                />
+                <span class="text-sm font-semibold tracking-tight text-foreground">
+                  {SITE_CONFIG.name}
+                </span>
+              </div>
 
               <button
                 type="button"
-                class={buttonClass({ variant: "outline", size: "icon" })}
-                aria-label={isEn ? "Close menu" : "Tutup menu"}
+                class={buttonClass({ variant: "ghost", size: "icon" })}
+                aria-label={ui.closeMenu}
                 data-mobile-nav-close
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                >
-                  <path d="M18 6 6 18"></path>
-                  <path d="m6 6 12 12"></path>
-                </svg>
+                <Icon name="close" class="h-4 w-4" />
               </button>
             </div>
 
-            <nav class="mt-8 flex flex-col gap-3 text-sm font-medium" aria-label={isEn ? "Mobile navigation" : "Navigasi mobile"}>
+            <nav class="mt-6 flex flex-col gap-2 text-base font-medium" aria-label={ui.mobileNavLabel}>
               {navItems.map((item) => (
                 <a
                   href={item.href}
-                  class="rounded-xl border border-border/60 bg-card px-4 py-3 transition hover:border-primary/40 hover:bg-secondary"
+                  class="rounded-xl border border-border/60 bg-card/70 px-4 py-3 text-muted-foreground transition-colors hover:border-primary/35 hover:text-foreground"
                   data-mobile-nav-link
                 >
                   {item.label}
@@ -160,42 +146,64 @@ const sectionIds = navItems.map((item) => item.href.replace("#", ""));
   }
 
   .mobile-nav-dialog::backdrop {
-    background: rgba(15, 23, 42, 0.5);
+    background: rgba(9, 13, 24, 0.55);
+    backdrop-filter: blur(4px);
   }
 
   .mobile-nav-panel {
     min-height: 100%;
-    padding: 1.5rem;
-    background: hsl(var(--background));
+    padding: 1.25rem 1.5rem;
+    background: hsl(var(--background) / 0.95);
+    backdrop-filter: blur(20px);
     color: hsl(var(--foreground));
-    transition: background-color 500ms ease-in-out, color 500ms ease-in-out;
+  }
+
+  @keyframes mobile-nav-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .mobile-nav-dialog[open] .mobile-nav-panel {
+    animation: mobile-nav-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-nav-dialog[open] .mobile-nav-panel {
+      animation: none;
+    }
   }
 
   .nav-link {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 0.875rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: 0.625rem;
+    font-size: 0.8125rem;
     white-space: nowrap;
     color: hsl(var(--muted-foreground));
     transition: background-color 150ms ease, color 150ms ease;
   }
 
   .nav-link:hover {
-    background: hsl(var(--secondary) / 0.6);
+    background: hsl(var(--secondary) / 0.8);
     color: hsl(var(--foreground));
   }
 
   .nav-link:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px hsl(var(--primary) / 0.35);
+    box-shadow: 0 0 0 2px hsl(var(--ring));
   }
 
   .nav-link[data-active="true"] {
-    color: hsl(var(--foreground));
-    background: hsl(var(--secondary) / 0.8);
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+    font-weight: 500;
   }
 </style>
