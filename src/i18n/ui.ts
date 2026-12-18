@@ -57,6 +57,7 @@ const UI_STRINGS = {
       title: "Pengalaman Kerja",
       subtitle:
         "Riwayat kerja dan kontribusi saya di bidang pengembangan sistem serta pengelolaan data.",
+      viewCert: "Lihat sertifikat",
     },
     speaking: {
       title: "Narasumber",
@@ -146,6 +147,7 @@ const UI_STRINGS = {
     experience: {
       title: "Experience",
       subtitle: "Professional roles and engineering contributions.",
+      viewCert: "View certificate",
     },
     speaking: {
       title: "Speaking",

@@ -1,10 +1,12 @@
 ---
 import { Image } from "astro:assets";
+import Icon from "@/components/ui/Icon.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { getSectionId } from "@/config/navigation";
 import { getUiStrings } from "@/i18n/ui";
 import { getLangFromUrl, getPortfolioData } from "@/lib/data";
-import { badgeClass } from "@/lib/ui";
+import { badgeClass, buttonClass } from "@/lib/ui";
+import { withBase } from "@/lib/withBase";
 import type { Lang } from "@/types/portfolio";
 
 interface Props {
@@ -79,6 +81,20 @@ const { experiences } = getPortfolioData(lang);
                 {exp.tech.map((tech) => (
                   <span class={badgeClass({ variant: "outline" })}>{tech}</span>
                 ))}
+              </div>
+            ) : null}
+
+            {exp.certificateUrl ? (
+              <div class="border-t border-border/60 pt-3">
+                <a
+                  href={exp.certificateUrl.startsWith("http") ? exp.certificateUrl : withBase(exp.certificateUrl)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={buttonClass({ size: "sm", variant: "outline" })}
+                >
+                  <span>{ui.viewCert}</span>
+                  <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
+                </a>
               </div>
             ) : null}
           </article>

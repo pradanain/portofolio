@@ -15,6 +15,7 @@ type ExperienceRecord = {
   highlights: LocalizedList;
   tech: string[];
   logo: ImageMetadata;
+  certificateUrl?: string;
 };
 
 const EXPERIENCE_RECORDS: ExperienceRecord[] = [
@@ -102,6 +103,7 @@ const EXPERIENCE_RECORDS: ExperienceRecord[] = [
     },
     tech: ["Selenium", "Python", "Automation Testing"],
     logo: logoPilihJurusan,
+    certificateUrl: "sertifikat/sertifikat-pilih-jurusan.pdf",
   },
 ];
 
@@ -116,5 +118,6 @@ export function getExperiences(lang: Lang): Experience[] {
     highlights: item.highlights[lang],
     tech: item.tech,
     logo: item.logo,
+    certificateUrl: item.certificateUrl,
   }));
 }

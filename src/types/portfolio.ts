@@ -65,6 +65,7 @@ export type Experience = {
   highlights: string[];
   tech: string[];
   logo: ImageMetadata;
+  certificateUrl?: string;
 };
 
 export type Education = {
@@ -102,6 +103,7 @@ export type Publication = {
   platform: string;
   year: string;
   link: string;
+  certificateUrl?: string;
   summary?: string;
 };
 

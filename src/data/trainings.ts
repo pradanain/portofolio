@@ -48,6 +48,7 @@ const TRAINING_RECORDS: TrainingRecord[] = [
       en: ["Frontend", "Backend", "Data Science", "Machine Learning"],
     },
     logo: logoDicoding,
+    url: "https://www.linkedin.com/in/novanniindipradana/details/certifications/",
   },
   {
     provider: {
@@ -64,6 +65,7 @@ const TRAINING_RECORDS: TrainingRecord[] = [
       en: ["GIT", "Android", "Data Science"],
     },
     logo: logoGdsc,
+    url: "https://www.linkedin.com/in/novanniindipradana/details/certifications/",
   },
   {
     provider: {
@@ -80,6 +82,7 @@ const TRAINING_RECORDS: TrainingRecord[] = [
       en: ["Programming Fundamentals", "HTML", "CSS", "JavaScript"],
     },
     logo: logoCfds,
+    url: "https://www.linkedin.com/in/novanniindipradana/details/certifications/",
   },
 ];
 

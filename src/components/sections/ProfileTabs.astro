@@ -52,7 +52,7 @@ const tabs: { id: string; label: string; count: number; icon: IconName }[] = [
             "profile-tab-btn inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm",
             i === 0
               ? "bg-primary text-primary-foreground shadow-sm"
-              : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+              : "text-muted-foreground hover:bg-slate-200/80 hover:text-foreground dark:hover:bg-secondary/70"
           )}
         >
           <Icon name={tab.icon} class="h-4 w-4 shrink-0" />
@@ -79,7 +79,7 @@ const tabs: { id: string; label: string; count: number; icon: IconName }[] = [
       showAllLabel={ui.showAllCerts}
       showLessLabel={ui.showLess}
     />
-    <PublicationsPanel publications={publications} detailLabel={ui.viewDetails} />
+    <PublicationsPanel publications={publications} detailLabel={ui.viewDetails} certLabel={ui.viewCert} />
     {organizations.length > 0 && (
       <OrganizationsPanel
         organizations={organizations}

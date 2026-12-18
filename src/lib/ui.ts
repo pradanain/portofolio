@@ -12,9 +12,11 @@ const BUTTON_BASE =
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   default: "bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/90 active:scale-[0.99]",
   outline:
-    "border border-border bg-card/70 backdrop-blur-xs text-foreground hover:border-primary/40 hover:bg-primary/[0.06]",
-  secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-  ghost: "bg-transparent text-muted-foreground hover:bg-secondary/80 hover:text-foreground",
+    "border border-border bg-card/70 backdrop-blur-xs text-foreground hover:border-primary/50 hover:bg-primary/10 hover:text-primary dark:hover:bg-primary/[0.12]",
+  secondary:
+    "bg-secondary text-secondary-foreground hover:bg-slate-200/85 hover:text-foreground dark:hover:bg-white/12",
+  ghost:
+    "bg-transparent text-muted-foreground hover:bg-slate-200/75 hover:text-foreground dark:hover:bg-secondary/80",
 };
 
 const BUTTON_SIZES: Record<ButtonSize, string> = {

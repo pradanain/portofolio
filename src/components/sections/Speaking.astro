@@ -72,7 +72,7 @@ const { speaking } = getPortfolioData(lang);
                         {hasGallery ? (
                           <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-lg glass-panel px-2.5 py-1 text-[11px] font-medium text-foreground shadow-xs">
                             <Icon name="gallery" class="h-3 w-3" />
-                            <span>{photos.length} {ui.photosUnit}</span>
+                            <span>{`${photos.length} ${ui.photosUnit}`}</span>
                           </span>
                         ) : null}
                       </button>

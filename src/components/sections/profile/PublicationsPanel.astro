@@ -1,12 +1,16 @@
 ---
+import Icon from "@/components/ui/Icon.astro";
+import { buttonClass } from "@/lib/ui";
+import { withBase } from "@/lib/withBase";
 import type { Publication } from "@/types/portfolio";
 
 interface Props {
   publications: Publication[];
   detailLabel: string;
+  certLabel: string;
 }
 
-const { publications, detailLabel } = Astro.props;
+const { publications, detailLabel, certLabel } = Astro.props;
 ---
 
 <div
@@ -33,7 +37,7 @@ const { publications, detailLabel } = Astro.props;
           ) : null}
         </div>
 
-        <div class="border-t border-border/60 pt-3">
+        <div class="flex flex-wrap items-center gap-3 border-t border-border/60 pt-3">
           <a
             href={item.link}
             target="_blank"
@@ -43,6 +47,17 @@ const { publications, detailLabel } = Astro.props;
             <span>{detailLabel}</span>
             <span aria-hidden="true" class="text-xs">↗</span>
           </a>
+          {item.certificateUrl ? (
+            <a
+              href={item.certificateUrl.startsWith("http") ? item.certificateUrl : withBase(item.certificateUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={buttonClass({ size: "sm", variant: "outline" })}
+            >
+              <span>{certLabel}</span>
+              <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
+            </a>
+          ) : null}
         </div>
       </article>
     ))}

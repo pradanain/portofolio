@@ -2,6 +2,10 @@ import type { ImageMetadata } from "astro";
 import type { Lang, LocalizedList, LocalizedText, SpeakingSession } from "@/types/portfolio";
 
 import pss01 from "@/assets/speaking/pss-01.webp";
+import pss02 from "@/assets/speaking/pss-02.webp";
+import pss03 from "@/assets/speaking/pss-03.webp";
+import pss04 from "@/assets/speaking/pss-04.webp";
+import pss05 from "@/assets/speaking/pss-05.webp";
 import inda01 from "@/assets/speaking/inda-01.webp";
 import inda02 from "@/assets/speaking/inda-02.webp";
 import inda03 from "@/assets/speaking/inda-03.webp";
@@ -79,7 +83,7 @@ const SPEAKING_RECORDS: SpeakingRecord[] = [
       id: ["SE2026", "Sensus Ekonomi", "Training"],
       en: ["SE2026", "Economic Census", "Training"],
     },
-    photos: [inda01, inda02, inda03, inda04, inda05],
+    photos: [inda02, inda01, inda03, inda04, inda05],
     certificateUrl: "sertifikat/sertifikat-inda-se2026.pdf",
   },
   {
@@ -137,7 +141,7 @@ const SPEAKING_RECORDS: SpeakingRecord[] = [
       id: ["Statistik Sektoral", "Data Governance", "Public Speaking"],
       en: ["Sectoral Statistics", "Data Governance", "Public Speaking"],
     },
-    photos: [pss01],
+    photos: [pss01, pss02, pss03, pss04, pss05],
     certificateUrl: "sertifikat/sertifikat-pembinaan-statistik-sektoral-kaltara-2026.pdf",
   },
 ];

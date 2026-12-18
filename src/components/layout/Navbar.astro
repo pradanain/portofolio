@@ -192,8 +192,12 @@ const langSwitchHref = withBase(isEn ? "" : "en/");
   }
 
   .nav-link:hover {
-    background: hsl(var(--secondary) / 0.8);
+    background: hsl(220 20% 90% / 0.85);
     color: hsl(var(--foreground));
+  }
+
+  :global(.dark) .nav-link:hover {
+    background: hsl(var(--secondary) / 0.8);
   }
 
   .nav-link:focus-visible {

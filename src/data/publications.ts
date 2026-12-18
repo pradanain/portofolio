@@ -5,6 +5,7 @@ type PublicationRecord = {
   platform: LocalizedText;
   year: string;
   link: string;
+  certificateUrl?: string;
   summary?: LocalizedText;
 };
 
@@ -36,6 +37,7 @@ const PUBLICATION_RECORDS: PublicationRecord[] = [
     },
     year: "2024",
     link: "https://e-hakcipta.dgip.go.id/legal/c/MWMyNWM4OTM4M2ZlYWM1N2MzZDZjYTE4NmNkYWMwODQK",
+    certificateUrl: "sertifikat/hak-cipta-tlbpk.pdf",
     summary: {
       id: "Sistem informasi untuk mendukung tindak lanjut rekomendasi BPK di Inspektorat Utama BPS, karena dashboard lama tidak mencakup proses end-to-end, akses terbatas, dan belum memiliki penyimpanan dokumentasi terpusat. Dikembangkan dengan metode iteratif, diuji black box, dan dievaluasi CSUQ dengan hasil fungsi sesuai serta kepuasan pengguna tinggi.",
       en: "An information system to support BPK recommendation follow-ups at the Main Inspectorate of BPS, as the old dashboard did not cover end-to-end processes, had limited access, and lacked centralized documentation storage. Developed iteratively, tested via black box, and evaluated with CSUQ, resulting in proper functionality and high user satisfaction.",
@@ -49,6 +51,7 @@ export function getPublications(lang: Lang): Publication[] {
     platform: item.platform[lang],
     year: item.year,
     link: item.link,
+    certificateUrl: item.certificateUrl,
     summary: item.summary?.[lang],
   }));
 }

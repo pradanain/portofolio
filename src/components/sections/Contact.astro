@@ -49,7 +49,7 @@ const ui = getUiStrings(lang).contact;
               data-ga-location="contact_section"
               data-ga-channel={item.channel}
               title={`${item.label} (${item.handle[lang]})`}
-              class="group inline-flex items-center gap-2 rounded-xl border border-border/75 bg-background/75 px-3 py-1.5 text-xs font-medium text-foreground shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-background sm:text-[13px]"
+              class="group inline-flex items-center gap-2 rounded-xl border border-border/75 bg-background/75 px-3 py-1.5 text-xs font-medium text-foreground shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/[0.06] dark:hover:bg-background sm:text-[13px]"
             >
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <Icon name={item.channel} class={item.channel === "x" ? "h-4 w-4" : "h-[18px] w-[18px]"} />
