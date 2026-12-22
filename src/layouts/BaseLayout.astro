@@ -61,12 +61,20 @@ const ogCardPath = withBase(isEn ? "og-en.jpg" : "og-id.jpg");
 const ogImageUrl = new URL(ogCardPath, site.origin).href;
 const faviconHref = withBase("favicon-48.png");
 const appleIconHref = withBase("apple-touch-icon.png");
+const sitemapHref = withBase("sitemap-index.xml");
+const personId = `${idUrl}#person`;
+const websiteId = `${idUrl}#website`;
 
 const personSchema = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": personId,
   name: SITE_CONFIG.name,
-  url: siteUrl,
+  givenName: SITE_CONFIG.givenName,
+  familyName: SITE_CONFIG.familyName,
+  alternateName: SITE_CONFIG.alternateNames,
+  identifier: SITE_CONFIG.brandHandle,
+  description,
+  url: idUrl,
   image: portraitUrl,
   jobTitle: SITE_CONFIG.jobTitle,
   worksFor: {
@@ -87,16 +95,29 @@ const personSchema = {
   sameAs: SITE_CONFIG.sameAs,
 };
 
+const profilePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${canonicalUrl}#profilepage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  inLanguage: isEn ? "en-US" : "id-ID",
+  isPartOf: { "@id": websiteId },
+  mainEntity: personSchema,
+};
+
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": websiteId,
   name: SITE_CONFIG.name,
-  url: siteUrl,
+  alternateName: SITE_CONFIG.siteAlternateNames,
+  url: idUrl,
   description,
   inLanguage: isEn ? "en-US" : "id-ID",
   publisher: {
-    "@type": "Person",
-    name: SITE_CONFIG.name,
+    "@id": personId,
   },
 };
 ---
@@ -134,6 +155,7 @@ const websiteSchema = {
     {!noindex && (
       <>
         <link rel="canonical" href={canonicalUrl} />
+        <link rel="sitemap" href={sitemapHref} />
         <link rel="alternate" hreflang="id-ID" href={idUrl} />
         <link rel="alternate" hreflang="en-US" href={enUrl} />
         <link rel="alternate" hreflang="x-default" href={idUrl} />
@@ -171,8 +193,12 @@ const websiteSchema = {
     <meta name="twitter:site" content={SITE_CONFIG.xHandle} />
     <meta name="twitter:creator" content={SITE_CONFIG.xHandle} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
-    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)}></script>
+    {!noindex && (
+      <>
+        <script type="application/ld+json" set:html={JSON.stringify(profilePageSchema)}></script>
+        <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)}></script>
+      </>
+    )}
   </head>
 
   <body class="min-h-screen bg-background text-foreground antialiased">

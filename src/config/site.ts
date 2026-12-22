@@ -9,6 +9,23 @@ export interface SocialLinkItem {
 
 export const SITE_CONFIG = {
   name: "Novanni Indi Pradana",
+  givenName: "Novanni Indi",
+  familyName: "Pradana",
+  brandHandle: "pradanain",
+  domain: "pradanain.id",
+  alternateNames: [
+    "pradanain",
+    "Pradanain",
+    "pradanain.id",
+    "Novan Indi Pradana",
+    "Novanni Pradana",
+  ],
+  siteAlternateNames: [
+    "pradanain",
+    "pradanain.id",
+    "Portofolio Novanni Indi Pradana",
+    "Novanni Indi Pradana Portfolio",
+  ],
   roleHeadline: "Software Developer · Data Engineer · Statistician",
   jobTitle: "Software Developer & Data Engineer",
   email: "novanindipradana@gmail.com",

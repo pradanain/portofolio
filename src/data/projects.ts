@@ -18,15 +18,37 @@ import menaraPercepatanScreenshot from "@/assets/screenshots/menara-percepatan.w
 import menaraUbDashboardScreenshot from "@/assets/screenshots/menara-ub-dashboard.webp";
 import menaraUsahaScreenshot from "@/assets/screenshots/menara-usaha.webp";
 import menaraPenghargaanScreenshot from "@/assets/screenshots/menara-penghargaan.webp";
-import semakinScreenshot from "@/assets/screenshots/semakin-6502.webp";
-import semakinMonitoringScreenshot from "@/assets/screenshots/semakin-monitoring.webp";
-import semakinTugasScreenshot from "@/assets/screenshots/semakin-tugas.webp";
-import satuDataScreenshot from "@/assets/screenshots/satu-data-bulungan.webp";
-import satuDataCatalogScreenshot from "@/assets/screenshots/satu-data-catalog.webp";
-import satuDataDetailScreenshot from "@/assets/screenshots/satu-data-detail.webp";
+import semakin1Screenshot from "@/assets/screenshots/semakin-1.webp";
+import semakin2Screenshot from "@/assets/screenshots/semakin-2.webp";
+import semakin3Screenshot from "@/assets/screenshots/semakin-3.webp";
+import semakin4Screenshot from "@/assets/screenshots/semakin-4.webp";
+import semakin5Screenshot from "@/assets/screenshots/semakin-5.webp";
+import semakin6Screenshot from "@/assets/screenshots/semakin-6.webp";
+import semakin7Screenshot from "@/assets/screenshots/semakin-7.webp";
+import semakin8Screenshot from "@/assets/screenshots/semakin-8.webp";
+import semakin9Screenshot from "@/assets/screenshots/semakin-9.webp";
+import semakin10Screenshot from "@/assets/screenshots/semakin-10.webp";
+import satuDataHomeScreenshot from "@/assets/screenshots/satudata_1.webp";
+import satuDataCatalogScreenshot from "@/assets/screenshots/satudata_2.webp";
+import satuDataDetailScreenshot from "@/assets/screenshots/satudata_3.webp";
+import satuDataBeritaScreenshot from "@/assets/screenshots/satudata_4.webp";
+import satuDataBukuScreenshot from "@/assets/screenshots/satudata_5.webp";
+import satuDataInfografisScreenshot from "@/assets/screenshots/satudata_6.webp";
+import satuDataTentangScreenshot from "@/assets/screenshots/satudata_7.webp";
 import satuDataLoginScreenshot from "@/assets/screenshots/satu-data-login.webp";
-import pastiScreenshot from "@/assets/screenshots/pasti-6502.webp";
-import pastiQueueScreenshot from "@/assets/screenshots/pasti-queue.webp";
+import satuDataInternalDatasetScreenshot from "@/assets/screenshots/satudata_8.webp";
+import satuDataInternalApprovalScreenshot from "@/assets/screenshots/satudata_9.webp";
+import satuDataInternalIntegrasiScreenshot from "@/assets/screenshots/satudata_10.webp";
+import pasti1Screenshot from "@/assets/screenshots/pasti-1.webp";
+import pasti2Screenshot from "@/assets/screenshots/pasti-2.webp";
+import pasti3Screenshot from "@/assets/screenshots/pasti-3.webp";
+import pasti4Screenshot from "@/assets/screenshots/pasti-4.webp";
+import pasti5Screenshot from "@/assets/screenshots/pasti-5.webp";
+import pasti6Screenshot from "@/assets/screenshots/pasti-6.webp";
+import pasti7Screenshot from "@/assets/screenshots/pasti-7.webp";
+import pasti8Screenshot from "@/assets/screenshots/pasti-8.webp";
+import pasti9Screenshot from "@/assets/screenshots/pasti-9.webp";
+import pasti10Screenshot from "@/assets/screenshots/pasti-10.webp";
 
 type ProjectRecord = {
   title: LocalizedText;
@@ -90,13 +112,21 @@ const FEATURED_PROJECT_RECORDS: ProjectRecord[] = [
     year: "2026",
     category: "Data",
     stack: ["BPS", "Satu Data", "Next.js", "CKAN", "TypeScript", "Sectoral Statistics"],
-    image: satuDataScreenshot,
+    image: satuDataHomeScreenshot,
     gallery: [
-      { image: satuDataScreenshot, label: { id: "Portal Publik", en: "Public Portal Home" } },
+      { image: satuDataHomeScreenshot, label: { id: "Portal Publik", en: "Public Portal Home" } },
       { image: satuDataCatalogScreenshot, label: { id: "Katalog Dataset", en: "Dataset Catalog" } },
-      { image: satuDataDetailScreenshot, label: { id: "Publikasi Infografis", en: "Infographics Publication" } },
+      { image: satuDataDetailScreenshot, label: { id: "Detail Dataset & Peta Geospasial", en: "Dataset Detail & Geospatial Map" } },
+      { image: satuDataBeritaScreenshot, label: { id: "Publikasi Berita", en: "News Publication" } },
+      { image: satuDataBukuScreenshot, label: { id: "Publikasi Buku Digital", en: "Digital Books Publication" } },
+      { image: satuDataInfografisScreenshot, label: { id: "Publikasi Infografis", en: "Infographics Publication" } },
+      { image: satuDataTentangScreenshot, label: { id: "Tentang Satu Data", en: "About Satu Data" } },
       { image: satuDataLoginScreenshot, label: { id: "Login Portal Internal", en: "Internal Portal Login" } },
+      { image: satuDataInternalDatasetScreenshot, label: { id: "Manajemen Dataset (Internal)", en: "Dataset Management (Internal)" } },
+      { image: satuDataInternalApprovalScreenshot, label: { id: "Workflow Approval & Review", en: "Approval & Review Workflow" } },
+      { image: satuDataInternalIntegrasiScreenshot, label: { id: "Integrasi CKAN & API", en: "CKAN Integration & API" } },
     ],
+    demoUrl: "https://satudata.databenuanta.id/",
     repoUrl: "https://github.com/pradanain/satudatabulungan",
   },
   {
@@ -109,16 +139,24 @@ const FEATURED_PROJECT_RECORDS: ProjectRecord[] = [
       en: "PASTI is a service innovation developed to support Integrated Statistical Services (PST) at BPS Bulungan Regency. It covers officer management, a digital guestbook, a queue system, and Data Needs Survey (SKD) completion monitoring.",
     },
     impact: {
-      id: "Mendigitalisasi alur layanan pengunjung PST dari buku tamu, antrean, hingga monitoring SKD.",
-      en: "Digitizes the end-to-end PST visitor flow from digital guestbook and queuing to SKD monitoring.",
+      id: "Mendigitalisasi alur layanan pengunjung PST dari buku tamu, antrean, hingga monitoring SKD; mendukung BPS Kabupaten Bulungan meraih predikat “PELAYANAN PRIMA (A)” pada PEKPPP Mandiri Tahun 2025 yang ditandatangani oleh Kepala BPS, Amalia Adininggar Widyasanti.",
+      en: "Digitizes the end-to-end PST visitor flow from digital guestbook and queuing to SKD monitoring; supported BPS Bulungan Regency in achieving the “PELAYANAN PRIMA (A)” (Excellent Service) rating in the 2025 Independent PEKPPP, signed by the Head of BPS, Amalia Adininggar Widyasanti.",
     },
     year: "2025",
     category: "Web",
     stack: ["BPS", "Next.js", "TypeScript", "Prisma", "MySQL", "Tailwind CSS"],
-    image: pastiScreenshot,
+    image: pasti1Screenshot,
     gallery: [
-      { image: pastiScreenshot, label: { id: "Beranda & Menu Utama", en: "Home & Main Menu" } },
-      { image: pastiQueueScreenshot, label: { id: "Tampilan Antrean Publik Real-time", en: "Real-time Public Queue Display" } },
+      { image: pasti1Screenshot, label: { id: "Beranda & Menu Utama", en: "Home & Main Menu" } },
+      { image: pasti2Screenshot, label: { id: "Buku Tamu Digital", en: "Digital Guestbook" } },
+      { image: pasti3Screenshot, label: { id: "Layar Antrean Publik Real-time", en: "Real-time Public Queue Display" } },
+      { image: pasti4Screenshot, label: { id: "Dashboard Statistik Layanan", en: "Service Statistics Dashboard" } },
+      { image: pasti5Screenshot, label: { id: "Kelola Antrean Petugas", en: "Officer Queue Management" } },
+      { image: pasti6Screenshot, label: { id: "Rekap Buku Tamu & Monitoring SKD", en: "Guestbook Recap & SKD Monitoring" } },
+      { image: pasti7Screenshot, label: { id: "Analisis Layanan PST", en: "PST Service Analytics" } },
+      { image: pasti8Screenshot, label: { id: "QR Code Buku Tamu", en: "Guestbook QR Code" } },
+      { image: pasti9Screenshot, label: { id: "Jadwal & Pengingat Petugas", en: "Officer Schedule & Reminders" } },
+      { image: pasti10Screenshot, label: { id: "Predikat Pelayanan Prima (A) — PEKPPP 2025", en: "Excellent Service Rating (A) — PEKPPP 2025" } },
     ],
     repoUrl: "https://github.com/bpskabbulungan/pasti-6502",
   },
@@ -128,21 +166,28 @@ const FEATURED_PROJECT_RECORDS: ProjectRecord[] = [
       en: "SEMAKIN 6502 - Performance Monitoring System",
     },
     description: {
-      id: "SEMAKIN (Sistem Monitoring Kinerja) adalah platform internal untuk mencatat aktivitas harian pegawai, mengelola penugasan mingguan, dan menyajikan ringkasan kinerja lintas tim bagi pimpinan.",
-      en: "SEMAKIN (Performance Monitoring System) is an internal platform for recording daily employee activities, managing weekly assignments, and presenting cross-team performance summaries for leadership.",
+      id: "SEMAKIN (Sistem Monitoring Kinerja) adalah proyek aktualisasi Latsar CPNS untuk mencatat aktivitas harian pegawai, mengelola penugasan tim dan mandiri, serta memantau capaian kinerja lintas tim bagi pimpinan BPS Kabupaten Bulungan.",
+      en: "SEMAKIN (Performance Monitoring System) is a Latsar CPNS actualization project for recording daily employee activities, managing team and individual assignments, and monitoring cross-team performance for leadership at BPS Bulungan Regency.",
     },
     impact: {
-      id: "Mempermudah pelaporan aktivitas harian dan pemantauan capaian penugasan lintas tim.",
-      en: "Streamlines daily activity reporting and cross-team assignment progress tracking.",
+      id: "Mempermudah pelaporan aktivitas harian dan pemantauan capaian penugasan lintas tim; mengantarkan perolehan Terbaik III Latsar Golongan III Angkatan 9 Tahun 2025.",
+      en: "Streamlines daily activity reporting and cross-team assignment progress tracking; earned 3rd Best (Terbaik III) in Latsar Golongan III Batch 9, 2025.",
     },
     year: "2025",
     category: "Web",
-    stack: ["BPS", "React", "NestJS", "Prisma", "MySQL", "Tailwind CSS"],
-    image: semakinScreenshot,
+    stack: ["BPS", "Latsar", "React", "NestJS", "Prisma", "MySQL", "Tailwind CSS"],
+    image: semakin1Screenshot,
     gallery: [
-      { image: semakinScreenshot, label: { id: "Dashboard Strategis", en: "Strategic Dashboard" } },
-      { image: semakinMonitoringScreenshot, label: { id: "Monitoring Laporan Harian", en: "Daily Report Monitoring" } },
-      { image: semakinTugasScreenshot, label: { id: "Tugas Mingguan", en: "Weekly Assignments" } },
+      { image: semakin1Screenshot, label: { id: "Dashboard Strategis", en: "Strategic Dashboard" } },
+      { image: semakin2Screenshot, label: { id: "Tugas Tim", en: "Team Assignments" } },
+      { image: semakin3Screenshot, label: { id: "Tugas Mandiri", en: "Individual Tasks" } },
+      { image: semakin4Screenshot, label: { id: "Distribusi Tugas", en: "Task Distribution" } },
+      { image: semakin5Screenshot, label: { id: "Laporan Harian", en: "Daily Reports" } },
+      { image: semakin6Screenshot, label: { id: "Monitoring Harian", en: "Daily Monitoring" } },
+      { image: semakin7Screenshot, label: { id: "Monitoring Mingguan", en: "Weekly Monitoring" } },
+      { image: semakin8Screenshot, label: { id: "Monitoring Bulanan", en: "Monthly Monitoring" } },
+      { image: semakin9Screenshot, label: { id: "Buku Panduan Penggunaan", en: "User Guide" } },
+      { image: semakin10Screenshot, label: { id: "Terbaik III Latsar Golongan III Angkatan 9 (2025)", en: "3rd Best — Latsar Golongan III Batch 9 (2025)" } },
     ],
     repoUrl: "https://github.com/pradanain/semakin-6502",
   },

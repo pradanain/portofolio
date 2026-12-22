@@ -3,11 +3,11 @@ import type { Lang } from "@/types/portfolio";
 const UI_STRINGS = {
   id: {
     seo: {
-      defaultTitle: "Novanni Indi Pradana",
-      ogTitle: "Novanni Indi Pradana — Software Developer & Data Engineer",
+      defaultTitle: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
+      ogTitle: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
       defaultDescription:
-        "Portofolio Novanni Indi Pradana — Software Developer, Data Engineer, dan Statistisi di BPS yang membangun aplikasi web Next.js, pipeline data FastAPI, otomatisasi kerja, dan Statistik Sektoral.",
-      ogImageAlt: "Novanni Indi Pradana — Software Developer & Data Engineer",
+        "Portofolio resmi Novanni Indi Pradana (pradanain) — Software Developer, Data Engineer, dan Statistisi di BPS yang membangun aplikasi web, pipeline data, dan otomatisasi kerja.",
+      ogImageAlt: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
     },
     layout: {
       skipToMain: "Lewati ke konten utama",
@@ -30,7 +30,7 @@ const UI_STRINGS = {
       btnCv: "Unduh CV",
       statusTitle: "Pranata Komputer Ahli Pertama",
       statusMeta: "BPS Kab. Bulungan · Kalimantan Utara",
-      portraitAlt: "Foto Novanni Indi Pradana",
+      portraitAlt: "Foto Novanni Indi Pradana (pradanain)",
     },
     whatIDo: {
       title: "Fokus & Keahlian",
@@ -95,11 +95,11 @@ const UI_STRINGS = {
   },
   en: {
     seo: {
-      defaultTitle: "Novanni Indi Pradana",
-      ogTitle: "Novanni Indi Pradana — Software Developer & Data Engineer",
+      defaultTitle: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
+      ogTitle: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
       defaultDescription:
-        "Portfolio of Novanni Indi Pradana — Software Developer, Data Engineer, and Statistician at BPS Indonesia building Next.js web apps, FastAPI data pipelines, and workflow automations.",
-      ogImageAlt: "Novanni Indi Pradana — Software Developer & Data Engineer",
+        "Official portfolio of Novanni Indi Pradana (pradanain) — Software Developer, Data Engineer, and Statistician at BPS Indonesia building web apps, data pipelines, and automations.",
+      ogImageAlt: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
     },
     layout: {
       skipToMain: "Skip to main content",
@@ -122,7 +122,7 @@ const UI_STRINGS = {
       btnCv: "Download CV",
       statusTitle: "Computer Officer",
       statusMeta: "BPS Bulungan Regency · North Kalimantan",
-      portraitAlt: "Portrait of Novanni Indi Pradana",
+      portraitAlt: "Portrait of Novanni Indi Pradana (pradanain)",
     },
     whatIDo: {
       title: "What I Build & Deliver",
