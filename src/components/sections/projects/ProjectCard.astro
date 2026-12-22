@@ -37,7 +37,7 @@ const hasGallery = galleryItems.length > 1;
       <button
         type="button"
         data-modal-open
-        class="relative block w-full overflow-hidden rounded-xl border border-border/60 bg-secondary/50 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        class="relative block w-full overflow-hidden rounded-xl border border-border/90 bg-secondary/60 text-left shadow-2xs ring-1 ring-slate-950/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/60 dark:bg-secondary/50 dark:ring-white/[0.04]"
         aria-label={`${ui.details}: ${project.title}`}
       >
         <Image
@@ -51,20 +51,20 @@ const hasGallery = galleryItems.length > 1;
           loading="lazy"
         />
         {project.year ? (
-          <span class="absolute left-2.5 top-2.5 rounded-lg glass-panel px-2.5 py-1 font-mono text-[11px] font-medium text-foreground shadow-xs">
+          <span class="absolute left-2.5 top-2.5 rounded-lg media-pill px-2.5 py-1 font-mono text-[11px] font-medium">
             {project.year}
           </span>
         ) : null}
-        <span class="absolute right-2.5 top-2.5 rounded-lg glass-panel px-2.5 py-1 text-[11px] font-medium text-foreground shadow-xs">
+        <span class="absolute right-2.5 top-2.5 rounded-lg media-pill px-2.5 py-1 text-[11px] font-medium">
           {project.category}
         </span>
         {hasGallery ? (
-          <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-lg glass-panel px-2.5 py-1 text-[11px] font-medium text-foreground shadow-xs">
+          <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-lg media-pill px-2.5 py-1 text-[11px] font-medium">
             <Icon name="gallery" class="h-3 w-3" />
             <span>{`${galleryItems.length} ${ui.screens}`}</span>
           </span>
         ) : null}
-        <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg glass-panel px-2.5 py-1 text-[11px] font-medium text-foreground opacity-0 shadow-xs transition-opacity duration-200 group-hover:opacity-100">
+        <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg media-pill px-2.5 py-1 text-[11px] font-medium opacity-0 transition-opacity duration-200 group-hover:opacity-100">
           <Icon name="expand" class="h-3.5 w-3.5" />
           <span>{ui.details}</span>
         </span>
@@ -107,7 +107,7 @@ const hasGallery = galleryItems.length > 1;
     </div>
 
     {project.impact ? (
-      <div class="rounded-xl border border-primary/15 bg-primary/[0.05] px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+      <div class="rounded-xl border border-primary/20 bg-primary/[0.055] px-3.5 py-2.5 text-xs leading-relaxed text-foreground/85 dark:border-primary/15 dark:bg-primary/[0.05] dark:text-muted-foreground">
         <span class="font-semibold text-foreground">{ui.impact}:</span> {project.impact}
       </div>
     ) : null}
@@ -201,7 +201,7 @@ const hasGallery = galleryItems.length > 1;
   </p>
 
   {project.impact ? (
-    <div class="rounded-xl border border-primary/15 bg-primary/[0.06] px-4 py-3 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+    <div class="rounded-xl border border-primary/20 bg-primary/[0.06] px-4 py-3 text-xs leading-relaxed text-foreground/85 sm:text-sm dark:border-primary/15 dark:text-muted-foreground">
       <span class="font-semibold text-foreground">{ui.impact}:</span> {project.impact}
     </div>
   ) : null}

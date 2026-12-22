@@ -30,20 +30,20 @@
 
 @layer base {
   :root {
-    --background: 220 33% 99%;
+    --background: 220 28% 98%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --primary: 224 76% 48%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 20% 95%;
+    --secondary: 220 22% 93.5%;
     --secondary-foreground: 222 47% 14%;
-    --muted: 220 20% 95%;
-    --muted-foreground: 215 16% 45%;
+    --muted: 220 22% 93.5%;
+    --muted-foreground: 215 19% 38%;
     --accent: 210 90% 50%;
     --accent-foreground: 0 0% 100%;
-    --border: 220 16% 90%;
-    --input: 220 16% 90%;
+    --border: 220 17% 85%;
+    --input: 220 17% 85%;
     --ring: 224 76% 48%;
     --radius: 14px;
   }
@@ -125,8 +125,8 @@
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      hsl(var(--secondary) / 0.35) 12%,
-      hsl(var(--secondary) / 0.35) 88%,
+      hsl(var(--secondary) / 0.5) 12%,
+      hsl(var(--secondary) / 0.5) 88%,
       transparent 100%
     );
   }
@@ -158,12 +158,12 @@
   }
 
   .interactive-card {
-    @apply relative overflow-hidden rounded-2xl border border-border/80 bg-card transition-all duration-300 ease-out;
+    @apply relative overflow-hidden rounded-2xl border border-border/90 dark:border-border/80 bg-card transition-all duration-300 ease-out;
     isolation: isolate;
     box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.03),
-      0 10px 28px -14px rgba(15, 23, 42, 0.08),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+      0 1px 3px rgba(15, 23, 42, 0.05),
+      0 10px 28px -14px rgba(15, 23, 42, 0.1),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
   }
 
   .dark .interactive-card {
@@ -279,7 +279,11 @@
   }
 
   .glass-panel {
-    @apply border border-border/70 dark:border-white/10 bg-background/75 dark:bg-card/75 backdrop-blur-xl;
+    @apply border border-border/90 dark:border-white/10 bg-card/90 dark:bg-card/75 backdrop-blur-xl;
+  }
+
+  .media-pill {
+    @apply border border-white/20 bg-slate-900/80 text-white shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-slate-950/80;
   }
 
   .has-js .reveal-on-scroll {

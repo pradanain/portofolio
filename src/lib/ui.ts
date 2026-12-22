@@ -44,7 +44,8 @@ const BADGE_BASE =
 const BADGE_VARIANTS: Record<BadgeVariant, string> = {
   default: "border-transparent bg-primary/10 text-primary",
   secondary: "border-transparent bg-secondary text-secondary-foreground",
-  outline: "border-border/80 bg-background/60 text-muted-foreground",
+  outline:
+    "border-border bg-secondary/45 text-secondary-foreground/85 dark:border-border/80 dark:bg-background/60 dark:text-muted-foreground",
 };
 
 export function badgeClass({
