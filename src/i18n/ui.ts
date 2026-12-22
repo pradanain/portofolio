@@ -3,7 +3,7 @@ import type { Lang } from "@/types/portfolio";
 const UI_STRINGS = {
   id: {
     seo: {
-      defaultTitle: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
+      defaultTitle: "Novanni Indi Pradana",
       ogTitle: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
       defaultDescription:
         "Portofolio resmi Novanni Indi Pradana (pradanain) — Software Developer, Data Engineer, dan Statistisi di BPS yang membangun aplikasi web, pipeline data, dan otomatisasi kerja.",
@@ -95,7 +95,7 @@ const UI_STRINGS = {
   },
   en: {
     seo: {
-      defaultTitle: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
+      defaultTitle: "Novanni Indi Pradana",
       ogTitle: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
       defaultDescription:
         "Official portfolio of Novanni Indi Pradana (pradanain) — Software Developer, Data Engineer, and Statistician at BPS Indonesia building web apps, data pipelines, and automations.",
