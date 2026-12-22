@@ -139,8 +139,8 @@ const FEATURED_PROJECT_RECORDS: ProjectRecord[] = [
       en: "PASTI is a service innovation developed to support Integrated Statistical Services (PST) at BPS Bulungan Regency. It covers officer management, a digital guestbook, a queue system, and Data Needs Survey (SKD) completion monitoring.",
     },
     impact: {
-      id: "Mendigitalisasi alur layanan pengunjung PST dari buku tamu, antrean, hingga monitoring SKD; mendukung BPS Kabupaten Bulungan meraih predikat “PELAYANAN PRIMA (A)” pada PEKPPP Mandiri Tahun 2025 yang ditandatangani oleh Kepala BPS, Amalia Adininggar Widyasanti.",
-      en: "Digitizes the end-to-end PST visitor flow from digital guestbook and queuing to SKD monitoring; supported BPS Bulungan Regency in achieving the “PELAYANAN PRIMA (A)” (Excellent Service) rating in the 2025 Independent PEKPPP, signed by the Head of BPS, Amalia Adininggar Widyasanti.",
+      id: "Mendigitalisasi alur layanan pengunjung PST dari buku tamu, antrean, hingga monitoring SKD; mendukung BPS Kabupaten Bulungan meraih predikat “PELAYANAN PRIMA (A)” pada PEKPPP Mandiri Tahun 2025.",
+      en: "Digitizes the end-to-end PST visitor flow from digital guestbook and queuing to SKD monitoring; supported BPS Bulungan Regency in achieving the “PELAYANAN PRIMA (A)” (Excellent Service) rating in the 2025 Independent PEKPPP.",
     },
     year: "2025",
     category: "Web",
