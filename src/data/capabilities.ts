@@ -37,16 +37,16 @@ const CAPABILITY_RECORDS: CapabilityRecord[] = [
   },
   {
     title: {
-      id: "Otomatisasi Workflow & Pengujian",
-      en: "Workflow & Browser Automation",
+      id: "Otomatisasi & Infrastruktur",
+      en: "Automation & Infrastructure",
     },
     description: {
-      id: "Skrip otomatisasi, bot browser, dan utilitas desktop untuk memangkas pekerjaan input yang berulang.",
-      en: "Repeatable automation scripts, browser bots, and desktop utilities that eliminate repetitive manual tasks.",
+      id: "Skrip otomatisasi browser dan utilitas desktop untuk memangkas input berulang, serta pengelolaan server Linux berbasis Docker, reverse proxy, dan monitoring layanan.",
+      en: "Browser automation scripts and desktop utilities to cut repetitive work, alongside Linux server management with Docker, reverse proxies, and service monitoring.",
     },
     tags: {
-      id: ["Playwright", "Selenium", "PyQt5", "Docker"],
-      en: ["Playwright", "Selenium", "PyQt5", "Docker"],
+      id: ["Playwright", "Selenium", "PyQt5", "Docker", "Linux", "Traefik", "Cloudflare Tunnel"],
+      en: ["Playwright", "Selenium", "PyQt5", "Docker", "Linux", "Traefik", "Cloudflare Tunnel"],
     },
     spanClass: "md:col-span-5",
     icon: "terminal",
