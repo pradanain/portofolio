@@ -223,6 +223,8 @@ const PROJECT_RECORDS: ProjectRecord[] = [
       { image: watchtower4Screenshot, label: { id: "Arsitektur Jaringan & Keamanan", en: "Network & Security Architecture" } },
       { image: watchtower5Screenshot, label: { id: "Info Host & Resource Container", en: "Host Info & Container Resources" } },
     ],
+    demoUrl: "https://watch.pradanain.id",
+    repoUrl: "https://github.com/pradanain/watchtower",
   },
   {
     title: {
