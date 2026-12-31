@@ -35,7 +35,7 @@ export type LocalizedText = Record<Lang, string>;
 
 export type LocalizedList = Record<Lang, string[]>;
 
-export type ProjectCategory = "Web" | "Data" | "Automation" | "Mobile";
+export type ProjectCategory = "Web" | "Data" | "Automation" | "Mobile" | "Infrastructure";
 
 export type ProjectGalleryItem = {
   image: ImageMetadata;

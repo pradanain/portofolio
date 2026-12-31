@@ -49,6 +49,11 @@ import pasti7Screenshot from "@/assets/screenshots/pasti-7.webp";
 import pasti8Screenshot from "@/assets/screenshots/pasti-8.webp";
 import pasti9Screenshot from "@/assets/screenshots/pasti-9.webp";
 import pasti10Screenshot from "@/assets/screenshots/pasti-10.webp";
+import watchtower1Screenshot from "@/assets/screenshots/watchtower-1.png";
+import watchtower2Screenshot from "@/assets/screenshots/watchtower-2.png";
+import watchtower3Screenshot from "@/assets/screenshots/watchtower-3.png";
+import watchtower4Screenshot from "@/assets/screenshots/watchtower-4.png";
+import watchtower5Screenshot from "@/assets/screenshots/watchtower-5.png";
 
 type ProjectRecord = {
   title: LocalizedText;
@@ -194,6 +199,31 @@ const FEATURED_PROJECT_RECORDS: ProjectRecord[] = [
 ];
 
 const PROJECT_RECORDS: ProjectRecord[] = [
+  {
+    title: {
+      id: "Homelab & Self-Hosting Infrastructure",
+      en: "Homelab & Self-Hosting Infrastructure",
+    },
+    description: {
+      id: "Infrastruktur server produksi pribadi berbasis Linux Mint yang menjalankan layanan web, penyimpanan cloud (Seafile), dan portofolio melalui Docker Compose, lengkap dengan Cloudflare Tunnel, reverse proxy Traefik, serta dashboard monitoring service.",
+      en: "Personal production server infrastructure on Linux Mint running web services, cloud storage (Seafile), and this portfolio via Docker Compose, complete with Cloudflare Tunnel, Traefik reverse proxy, and a service monitoring dashboard.",
+    },
+    impact: {
+      id: "Memungkinkan pengelolaan infrastruktur dan eksperimen teknis secara mandiri, deployment proyek tanpa ketergantungan platform pihak ketiga, serta efisiensi biaya penyimpanan cloud jangka panjang.",
+      en: "Enables independent infrastructure management and technical experimentation, third-party-free project deployment, and long-term cloud storage cost efficiency.",
+    },
+    year: "2026",
+    category: "Infrastructure",
+    stack: ["Self-Hosted", "Linux Mint", "Docker", "Traefik", "Cloudflare Tunnel", "Seafile"],
+    image: watchtower1Screenshot,
+    gallery: [
+      { image: watchtower1Screenshot, label: { id: "Overview & Kapasitas Server", en: "Overview & Server Capacity" } },
+      { image: watchtower2Screenshot, label: { id: "Docker Stacks & Status Layanan", en: "Docker Stacks & Service Status" } },
+      { image: watchtower3Screenshot, label: { id: "Uptime & Monitoring Ketersediaan", en: "Uptime & Availability Monitoring" } },
+      { image: watchtower4Screenshot, label: { id: "Arsitektur Jaringan & Keamanan", en: "Network & Security Architecture" } },
+      { image: watchtower5Screenshot, label: { id: "Info Host & Resource Container", en: "Host Info & Container Resources" } },
+    ],
+  },
   {
     title: {
       id: "DIRGC - Otomatisasi Isian GC",

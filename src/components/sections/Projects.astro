@@ -41,7 +41,7 @@ const categories = ["All", ...Array.from(new Set(allProjects.map((p) => p.catego
 
     <div class="grid gap-6 md:grid-cols-2" data-expandable-list="projects">
       {allProjects.map((project, idx) => {
-        const isHidden = idx >= 4;
+        const isHidden = idx >= 6;
         return (
           <div
             class={isHidden ? "hidden" : ""}
@@ -57,7 +57,7 @@ const categories = ["All", ...Array.from(new Set(allProjects.map((p) => p.catego
       })}
     </div>
 
-    {allProjects.length > 4 && (
+    {allProjects.length > 6 && (
       <ExpandButton
         listId="projects"
         showAllText={ui.showAll}
