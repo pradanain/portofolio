@@ -38,7 +38,7 @@ const { speaking } = getPortfolioData(lang);
           const galleryItems = photos.map((photo, pIdx) => ({
             image: photo,
             label: `${session.title} (${pIdx + 1}/${photos.length})`,
-            alt: `${session.title} — ${pIdx + 1}`,
+            alt: `${session.title} - ${pIdx + 1}`,
           }));
 
           return (
@@ -46,11 +46,11 @@ const { speaking } = getPortfolioData(lang);
               <article class="interactive-card group flex h-full flex-col justify-between reveal-on-scroll">
                 <div>
                   {hasPhotos ? (
-                    <div class="p-2.5 pb-0">
+                    <div class="p-2 pb-0">
                       <button
                         type="button"
                         data-modal-open
-                        class="relative block w-full overflow-hidden rounded-xl border border-border/60 bg-secondary/40 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        class="relative block w-full overflow-hidden rounded-lg border border-border/80 bg-secondary/40 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
                         aria-label={`${ui.viewPhotos}: ${session.title}`}
                       >
                         <Image
@@ -63,12 +63,6 @@ const { speaking } = getPortfolioData(lang);
                           format="webp"
                           loading="lazy"
                         />
-                        <span class="absolute left-2.5 top-2.5 rounded-lg media-pill px-2.5 py-1 text-[11px] font-medium">
-                          {session.role}
-                        </span>
-                        <span class="absolute right-2.5 top-2.5 rounded-lg media-pill px-2.5 py-1 font-mono text-[11px] font-medium">
-                          {session.period}
-                        </span>
                         {hasGallery ? (
                           <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-lg media-pill px-2.5 py-1 text-[11px] font-medium">
                             <Icon name="gallery" class="h-3 w-3" />
@@ -80,14 +74,22 @@ const { speaking } = getPortfolioData(lang);
                   ) : null}
 
                   <div class="space-y-2.5 p-5 pb-3 sm:p-6 sm:pb-3">
-                    {!hasPhotos ? (
-                      <div class="flex items-start justify-between gap-3">
-                        <span class={badgeClass({ variant: "default" })}>{session.role}</span>
-                        <span class="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground">{session.period}</span>
-                      </div>
-                    ) : null}
-                    <h3 class="text-lg font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary">
-                      {session.title}
+                    <div class="flex items-start justify-between gap-3">
+                      <span class={badgeClass({ variant: "secondary" })}>{session.role}</span>
+                      <span class="shrink-0 rounded-full bg-secondary px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-secondary-foreground">{session.period}</span>
+                    </div>
+                    <h3 class="text-lg font-semibold leading-snug tracking-tight text-foreground">
+                      {hasPhotos ? (
+                        <button
+                          type="button"
+                          data-modal-open
+                          class="rounded-sm text-left transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                        >
+                          {session.title}
+                        </button>
+                      ) : (
+                        session.title
+                      )}
                     </h3>
                     <p class="text-xs text-muted-foreground">
                       {session.organizer}{session.location ? ` · ${session.location}` : ""}

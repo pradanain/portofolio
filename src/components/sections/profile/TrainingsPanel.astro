@@ -24,7 +24,7 @@ const { trainings, certLabel, showAllLabel, showLessLabel } = Astro.props;
   data-profile-panel="trainings"
   class="profile-tab-panel hidden"
 >
-  <div class="grid gap-5 md:grid-cols-2" data-expandable-list="trainings">
+  <div class="grid gap-4 md:grid-cols-2" data-expandable-list="trainings">
     {trainings.map((training, idx) => {
       const isHidden = idx >= 4;
       const certHref = training.url
@@ -34,16 +34,16 @@ const { trainings, certLabel, showAllLabel, showLessLabel } = Astro.props;
         : null;
       return (
         <article
-          class={`interactive-card flex h-full flex-col justify-between gap-4 p-5 sm:p-6 ${isHidden ? "hidden" : ""}`}
+          class={`flex h-full flex-col justify-between gap-4 rounded-xl border border-border/75 bg-card/65 p-5 ${isHidden ? "hidden" : ""}`}
           data-expandable-item={isHidden ? "true" : "false"}
         >
           <div class="flex items-start justify-between gap-3">
             <div class="flex min-w-0 items-center gap-3">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-background p-1.5 shadow-2xs">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-background p-1.5">
                 <Image
                   src={training.logo}
                   alt={`${training.provider} logo`}
-                  class="h-7 w-7 object-contain"
+                  class="h-6 w-6 object-contain"
                   width={96}
                   quality={82}
                   format="webp"
@@ -55,7 +55,7 @@ const { trainings, certLabel, showAllLabel, showLessLabel } = Astro.props;
                 <p class="text-sm text-muted-foreground">{training.program}</p>
               </div>
             </div>
-            <span class="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground">{training.year}</span>
+            <span class="shrink-0 font-mono text-xs font-medium tabular-nums text-muted-foreground">{training.year}</span>
           </div>
 
           <div class="space-y-3">

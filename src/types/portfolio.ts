@@ -48,6 +48,8 @@ export type Project = {
   impact?: string;
   year?: string;
   category: ProjectCategory;
+  context?: string;
+  access?: string;
   stack: string[];
   image?: ImageMetadata;
   gallery?: ProjectGalleryItem[];
@@ -60,6 +62,8 @@ export type Experience = {
   role: string;
   employmentType: string;
   period: string;
+  startDate?: string;
+  endDate?: string;
   location: string;
   summary: string;
   highlights: string[];

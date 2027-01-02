@@ -19,9 +19,6 @@ const ui = getUiStrings(lang).contact;
 <section id={getSectionId("contact", lang)} class="section">
   <div class="container">
     <div class="relative mx-auto max-w-3xl overflow-hidden rounded-3xl border border-border/80 bg-card/85 px-6 py-10 shadow-lg backdrop-blur-xl sm:px-10 sm:py-12 reveal-on-scroll">
-      <div aria-hidden="true" class="pointer-events-none absolute left-1/2 -top-28 h-64 w-96 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-dot-grid [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,black_15%,transparent_80%)] opacity-45"></div>
-
       <div class="relative mx-auto flex max-w-2xl flex-col items-center text-center">
         <SectionHeader title={ui.title} subtitle={ui.subtitle} class="mx-auto" />
 
@@ -49,7 +46,7 @@ const ui = getUiStrings(lang).contact;
               data-ga-location="contact_section"
               data-ga-channel={item.channel}
               title={`${item.label} (${item.handle[lang]})`}
-              class="group inline-flex items-center gap-2 rounded-xl border border-border/75 bg-background/75 px-3 py-1.5 text-xs font-medium text-foreground shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/[0.06] dark:hover:bg-background sm:text-[13px]"
+              class="group inline-flex items-center gap-2 rounded-xl border border-border-control bg-background/75 px-3 py-1.5 text-xs font-medium text-foreground shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary/[0.06] dark:hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card sm:text-[13px]"
             >
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <Icon name={item.channel} class={item.channel === "x" ? "h-4 w-4" : "h-[18px] w-[18px]"} />

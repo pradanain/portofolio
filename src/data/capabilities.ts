@@ -21,12 +21,12 @@ type CapabilityRecord = {
 const CAPABILITY_RECORDS: CapabilityRecord[] = [
   {
     title: {
-      id: "Sistem Informasi & Aplikasi Web",
-      en: "Web & Information Systems",
+      id: "Aplikasi Web",
+      en: "Web Applications",
     },
     description: {
-      id: "Aplikasi web end-to-end dengan alur kerja terstruktur, kontrol akses, dan arsitektur yang mudah dipelihara.",
-      en: "End-to-end web applications with structured workflows, role-based access, and maintainable architecture.",
+      id: "Membangun aplikasi web secara menyeluruh dari antarmuka, database, API, hingga deployment ke server. Cakupannya meliputi operasional kantor harian, kegiatan nasional seperti sensus, hingga pengembangan portal data daerah.",
+      en: "Building web applications from UI, database, and APIs through to server deployment, covering daily office operations, national censuses, and regional data portals.",
     },
     tags: {
       id: ["Next.js", "TypeScript", "React", "NestJS", "Laravel", "Tailwind CSS"],
@@ -37,12 +37,12 @@ const CAPABILITY_RECORDS: CapabilityRecord[] = [
   },
   {
     title: {
-      id: "Otomatisasi & Infrastruktur",
-      en: "Automation & Infrastructure",
+      id: "Otomatisasi & Self-Hosting",
+      en: "Automation & Self-Hosting",
     },
     description: {
-      id: "Skrip otomatisasi browser dan utilitas desktop untuk memangkas input berulang, serta pengelolaan server Linux berbasis Docker, reverse proxy, dan monitoring layanan.",
-      en: "Browser automation scripts and desktop utilities to cut repetitive work, alongside Linux server management with Docker, reverse proxies, and service monitoring.",
+      id: "Membuat skrip otomatisasi browser dan aplikasi desktop untuk memangkas pekerjaan input berulang. Selain itu, saya juga mengelola server sendiri untuk menjalankan proyek instansi, organisasi, maupun pribadi.",
+      en: "Creating browser automation scripts and desktop apps to cut repetitive data entry, while managing servers to run agency, organizational, and personal projects.",
     },
     tags: {
       id: ["Playwright", "Selenium", "PyQt5", "Docker", "Linux", "Traefik", "Cloudflare Tunnel"],
@@ -53,12 +53,12 @@ const CAPABILITY_RECORDS: CapabilityRecord[] = [
   },
   {
     title: {
-      id: "Data Engineering & Dashboard",
-      en: "Data Engineering & Dashboards",
+      id: "Data & Dashboard",
+      en: "Data & Dashboards",
     },
     description: {
-      id: "Pipeline data yang rapi, pengolahan statistik, serta dashboard metrik untuk memantau capaian secara jelas.",
-      en: "Clean ETL/ELT pipelines, statistical processing, and KPI dashboards for data-driven decisions.",
+      id: "Mengolah data mentah menjadi dashboard yang mudah dipahami untuk kebutuhan laporan dan analisis, memantau progres lapangan, mendeteksi anomali, hingga diseminasi data.",
+      en: "Turning raw data into clear dashboards for reporting and analysis, tracking field progress, detecting anomalies, and supporting data dissemination.",
     },
     tags: {
       id: ["Python", "FastAPI", "PostgreSQL", "MySQL", "CKAN"],
@@ -69,12 +69,12 @@ const CAPABILITY_RECORDS: CapabilityRecord[] = [
   },
   {
     title: {
-      id: "Pembinaan & Komunikasi Teknis",
-      en: "Technical Training & Advisory",
+      id: "Pelatihan & Pendampingan",
+      en: "Training & Mentoring",
     },
     description: {
-      id: "Pendampingan Statistik Sektoral lintas instansi, pelatihan teknis, dan penyampaian insight data agar mudah dipahami.",
-      en: "Cross-agency sectoral statistics coaching, technical workshops, and clear communication of data insights.",
+      id: "Mengajar petugas lapangan pada kegiatan survei maupun sensus, mendampingi instansi daerah dalam statistik sektoral, serta membantu desa mengenal dan mengelola data statistik.",
+      en: "Teaching field officers for local surveys and censuses, assisting regional agencies with sectoral statistics, and helping villages understand and manage statistical data.",
     },
     tags: {
       id: ["Public Speaking", "Statistik Sektoral", "Mentoring"],

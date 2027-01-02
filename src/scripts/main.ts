@@ -1,10 +1,10 @@
 import { initAnalytics } from "./analytics";
+import { initExperienceDurations } from "./experience-duration";
 import { initModals } from "./modal-gallery";
 import { initLangToggle, initNavbar } from "./navbar";
 import { initProfileTabs } from "./profile-tabs";
 import { initProjectsFilter } from "./projects-filter";
 import {
-  initCardSpotlight,
   initExpandableLists,
   initScrollEffects,
   initScrollReveal,
@@ -15,13 +15,13 @@ function start() {
   initTheme();
   initAnalytics();
   initNavbar();
+  initExperienceDurations();
   initProjectsFilter();
   initProfileTabs();
   initScrollReveal();
   initExpandableLists();
   initScrollEffects();
   initLangToggle();
-  initCardSpotlight();
   initModals();
 }
 

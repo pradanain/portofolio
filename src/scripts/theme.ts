@@ -9,10 +9,22 @@ function getStoredTheme(): "light" | "dark" | null {
   }
 }
 
+function syncThemeColorMeta(theme: "light" | "dark") {
+  const color = theme === "dark" ? "#0a0d15" : "#f8f9fb";
+  let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.name = "theme-color";
+    document.head.appendChild(meta);
+  }
+  meta.content = color;
+}
+
 function applyTheme(theme: "light" | "dark", persist = true) {
   const root = document.documentElement;
   root.classList.toggle("dark", theme === "dark");
   root.setAttribute("data-theme", theme);
+  syncThemeColorMeta(theme);
 
   if (!persist) return;
   try {

@@ -15,6 +15,12 @@ function setGalleryIndex(gallery: HTMLElement, rawIndex: number) {
   const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]"));
   thumbs.forEach((thumb, idx) => {
     const active = idx === index;
+    thumb.setAttribute("aria-pressed", active ? "true" : "false");
+    if (active) {
+      thumb.setAttribute("aria-current", "true");
+    } else {
+      thumb.removeAttribute("aria-current");
+    }
     thumb.classList.toggle("border-primary", active);
     thumb.classList.toggle("ring-2", active);
     thumb.classList.toggle("ring-primary/35", active);
@@ -47,6 +53,12 @@ export function initModals() {
         openBtn.closest("article");
       const dialog = container?.querySelector<HTMLDialogElement>("[data-modal]");
       if (dialog && !dialog.open) {
+        const template = dialog.querySelector<HTMLTemplateElement>("template[data-modal-template]");
+        const panel = dialog.querySelector<HTMLElement>("[data-modal-panel]");
+        if (template && panel) {
+          panel.appendChild(template.content.cloneNode(true));
+          template.remove();
+        }
         const gallery = dialog.querySelector<HTMLElement>("[data-gallery]");
         if (gallery) setGalleryIndex(gallery, 0);
         dialog.showModal();

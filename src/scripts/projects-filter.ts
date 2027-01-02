@@ -21,7 +21,7 @@ export function initProjectsFilter() {
 
     currentItems.forEach((item, idx) => {
       const category = item.dataset.projectCategory || "";
-      const isExpandable = idx >= 4;
+      const isExpandable = idx >= 5;
       item.dataset.expandableItem = isExpandable ? "true" : "false";
 
       if (isAll) {

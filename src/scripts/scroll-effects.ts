@@ -12,7 +12,7 @@ export function initScrollReveal() {
         if (entry.isIntersecting) {
           window.setTimeout(() => {
             entry.target.classList.add("is-revealed");
-          }, delay);
+          }, Math.min(delay, 240));
           delay += 80;
           observer.unobserve(entry.target);
         }
@@ -45,6 +45,7 @@ export function initExpandableLists() {
       if (isExpanded) {
         items.forEach((item) => item.classList.add("hidden"));
         button.dataset.expanded = "false";
+        button.setAttribute("aria-expanded", "false");
         if (svg) svg.style.transform = "rotate(0deg)";
         if (span) {
           span.textContent =
@@ -61,6 +62,7 @@ export function initExpandableLists() {
       } else {
         items.forEach((item) => item.classList.remove("hidden"));
         button.dataset.expanded = "true";
+        button.setAttribute("aria-expanded", "true");
         if (svg) svg.style.transform = "rotate(180deg)";
         if (span) {
           span.textContent = span.dataset.expandedText || (isEn ? "Show less" : "Sembunyikan");
@@ -88,10 +90,14 @@ export function initScrollEffects() {
     if (backToTop) {
       const show = window.scrollY > 300;
       backToTop.classList.toggle("opacity-0", !show);
+      backToTop.classList.toggle("invisible", !show);
       backToTop.classList.toggle("translate-y-4", !show);
       backToTop.classList.toggle("pointer-events-none", !show);
       backToTop.classList.toggle("opacity-100", show);
+      backToTop.classList.toggle("visible", show);
       backToTop.classList.toggle("translate-y-0", show);
+      backToTop.setAttribute("aria-hidden", show ? "false" : "true");
+      backToTop.tabIndex = show ? 0 : -1;
     }
 
     ticking = false;
@@ -113,33 +119,4 @@ export function initScrollEffects() {
   backToTop?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-}
-
-export function initCardSpotlight() {
-  if (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    !window.matchMedia("(hover: hover)").matches
-  ) {
-    return;
-  }
-
-  document.addEventListener(
-    "pointermove",
-    (event) => {
-      if (event.target instanceof Element && event.target.closest("dialog")) {
-        return;
-      }
-
-      const card =
-        event.target instanceof Element
-          ? event.target.closest<HTMLElement>(".interactive-card")
-          : null;
-      if (!card) return;
-
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
-      card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
-    },
-    { passive: true }
-  );
 }

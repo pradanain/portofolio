@@ -10,6 +10,8 @@ type ExperienceRecord = {
   role: LocalizedText;
   employmentType: LocalizedText;
   period: LocalizedText;
+  startDate?: string;
+  endDate?: string;
   location: LocalizedText;
   summary: LocalizedText;
   highlights: LocalizedList;
@@ -23,10 +25,11 @@ const EXPERIENCE_RECORDS: ExperienceRecord[] = [
     company: "Badan Pusat Statistik (BPS)",
     role: {
       id: "Pranata Komputer Ahli Pertama",
-      en: "First Expert Computer Administrator",
+      en: "IT & Statistical Systems Officer (Pranata Komputer)",
     },
     employmentType: { id: "Purnawaktu", en: "Full-time" },
     period: { id: "Des 2024 - Saat ini", en: "Dec 2024 - Present" },
+    startDate: "2024-12",
     location: {
       id: "Bulungan, Kalimantan Utara, Indonesia · Di lokasi",
       en: "Bulungan, North Kalimantan, Indonesia · On-site",
@@ -37,16 +40,16 @@ const EXPERIENCE_RECORDS: ExperienceRecord[] = [
     },
     highlights: {
       id: [
-        "Menjaga dan mendukung infrastruktur TI kantor.",
-        "Menyusun dan mempublikasikan laporan statistik berbasis data yang telah diproses.",
-        "Memberikan asistensi teknis dan pendampingan Statistik Sektoral kepada stakeholder eksternal.",
-        "Kolaborasi dengan K/L dan pemda untuk memastikan diseminasi data yang akurat dan terkoordinasi.",
+        "Membangun dan memelihara sistem internal BPS Kab. Bulungan (MENARA SE2026, PASTI 6502, SIGAP) serta skrip otomatisasi input GC berbasis Playwright.",
+        "Mengelola infrastruktur TI kantor dan mendukung pengolahan hingga diseminasi publikasi statistik.",
+        "Memberikan pembinaan dan pendampingan Statistik Sektoral serta pengembangan portal Satu Data bagi OPD dan desa binaan.",
+        "Bertugas sebagai Instruktur Nasional/Daerah (Innas/Inda) pada pelatihan petugas Sensus Ekonomi 2026.",
       ],
       en: [
-        "Maintaining and supporting office IT infrastructure.",
-        "Compiling and publishing statistical reports based on processed data.",
-        "Providing technical assistance and Sectoral Statistics guidance to external stakeholders.",
-        "Collaborating with ministries/agencies and local governments to ensure accurate and coordinated data dissemination.",
+        "Built and maintained internal BPS Bulungan systems (MENARA SE2026, PASTI 6502, SIGAP) and Playwright-based GC data-entry automation.",
+        "Maintained office IT infrastructure and supported statistical data processing and publication dissemination.",
+        "Delivered Sectoral Statistics coaching and Satu Data portal development with local government agencies and partner villages.",
+        "Served as National/Regional Instructor (Innas/Inda) for 2026 Economic Census field officer training.",
       ],
     },
     tech: ["Data Engineering", "Public Speaking", "IT Support", "Sectoral Statistics"],
@@ -56,7 +59,9 @@ const EXPERIENCE_RECORDS: ExperienceRecord[] = [
     company: "iClass",
     role: { id: "Full-stack Developer", en: "Full-stack Developer" },
     employmentType: { id: "Paruh Waktu", en: "Part-time" },
-    period: { id: "Feb 2023 - Jul 2023", en: "Feb 2023 - Jul 2023" },
+    period: { id: "Feb - Jul 2023", en: "Feb - Jul 2023" },
+    startDate: "2023-02",
+    endDate: "2023-07",
     location: { id: "Jarak jauh", en: "Remote" },
     summary: {
       id: "Berkontribusi pada pengembangan platform pembelajaran online untuk persiapan seleksi Polstat STIS, mencakup fitur pembelajaran, kuis, dan manajemen kelas.",
@@ -81,7 +86,9 @@ const EXPERIENCE_RECORDS: ExperienceRecord[] = [
     company: "Pilih Jurusan",
     role: { id: "Software Engineer in Test", en: "Software Engineer in Test" },
     employmentType: { id: "Magang", en: "Internship" },
-    period: { id: "Feb 2021 - Mei 2021", en: "Feb 2021 - May 2021" },
+    period: { id: "Feb - Mei 2021", en: "Feb - May 2021" },
+    startDate: "2021-02",
+    endDate: "2021-05",
     location: { id: "Jarak jauh", en: "Remote" },
     summary: {
       id: "Fokus pada otomasi pengujian untuk memastikan fitur website pilihjurusan.id berjalan stabil dan sesuai alur pengguna.",
@@ -113,6 +120,8 @@ export function getExperiences(lang: Lang): Experience[] {
     role: item.role[lang],
     employmentType: item.employmentType[lang],
     period: item.period[lang],
+    startDate: item.startDate,
+    endDate: item.endDate,
     location: item.location[lang],
     summary: item.summary[lang],
     highlights: item.highlights[lang],

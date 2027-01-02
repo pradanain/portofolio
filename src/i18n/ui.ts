@@ -4,10 +4,10 @@ const UI_STRINGS = {
   id: {
     seo: {
       defaultTitle: "Novanni Indi Pradana",
-      ogTitle: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
+      ogTitle: "Novanni Indi Pradana (pradanain) | Software Developer & Data Engineer",
       defaultDescription:
-        "Portofolio resmi Novanni Indi Pradana (pradanain) — Software Developer, Data Engineer, dan Statistisi di BPS yang membangun aplikasi web, pipeline data, dan otomatisasi kerja.",
-      ogImageAlt: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
+        "Portofolio resmi Novanni Indi Pradana (pradanain), Software Developer, Data Engineer, dan Statistisi di BPS yang membangun aplikasi web, pipeline data, dan otomatisasi kerja.",
+      ogImageAlt: "Novanni Indi Pradana (pradanain) | Software Developer & Data Engineer",
     },
     layout: {
       skipToMain: "Lewati ke konten utama",
@@ -25,7 +25,7 @@ const UI_STRINGS = {
     hero: {
       ariaLabel: "Beranda",
       description:
-        "Saya membangun aplikasi web, skrip otomatisasi, dan pipeline data untuk menyederhanakan proses statistik menjadi sistem yang siap pakai. Saya juga aktif berkolaborasi lintas instansi dan mengisi pelatihan teknis.",
+        "Saya membangun aplikasi web, skrip otomatisasi, dan pipeline data untuk mengubah proses statistik yang kompleks menjadi sistem yang praktis dipakai sehari-hari. Di luar pengembangan, saya juga aktif berkolaborasi lintas instansi dan mengisi pelatihan teknis.",
       btnContact: "Hubungi Saya",
       btnCv: "Unduh CV",
       statusTitle: "Pranata Komputer Ahli Pertama",
@@ -33,7 +33,7 @@ const UI_STRINGS = {
       portraitAlt: "Foto Novanni Indi Pradana (pradanain)",
     },
     whatIDo: {
-      title: "Fokus & Keahlian",
+      title: "Keahlian",
       subtitle:
         "Memadukan latar belakang statistik dengan pengembangan sistem untuk menyelesaikan masalah kerja sehari-hari.",
     },
@@ -47,9 +47,9 @@ const UI_STRINGS = {
       impact: "Dampak",
       details: "Detail",
       closeModal: "Tutup detail",
-      techStack: "Teknologi & Konteks",
+      techStack: "Teknologi",
       screens: "halaman",
-      placeholder: "Placeholder Screenshot",
+      placeholder: "Pratinjau belum tersedia",
       prevSlide: "Screenshot sebelumnya",
       nextSlide: "Screenshot berikutnya",
     },
@@ -96,10 +96,10 @@ const UI_STRINGS = {
   en: {
     seo: {
       defaultTitle: "Novanni Indi Pradana",
-      ogTitle: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
+      ogTitle: "Novanni Indi Pradana (pradanain) | Software Developer & Data Engineer",
       defaultDescription:
-        "Official portfolio of Novanni Indi Pradana (pradanain) — Software Developer, Data Engineer, and Statistician at BPS Indonesia building web apps, data pipelines, and automations.",
-      ogImageAlt: "Novanni Indi Pradana (pradanain) — Software Developer & Data Engineer",
+        "Official portfolio of Novanni Indi Pradana (pradanain), Software Developer, Data Engineer, and Statistician at BPS Indonesia building web apps, data pipelines, and automations.",
+      ogImageAlt: "Novanni Indi Pradana (pradanain) | Software Developer & Data Engineer",
     },
     layout: {
       skipToMain: "Skip to main content",
@@ -117,15 +117,15 @@ const UI_STRINGS = {
     hero: {
       ariaLabel: "Introduction",
       description:
-        "I design and build web applications, workflow automations, and data pipelines that turn statistical processes into reliable digital systems. I also collaborate with government agencies and facilitate technical training.",
+        "I build web applications, automation scripts, and data pipelines that turn complex statistical processes into practical day-to-day systems. Beyond engineering, I collaborate across agencies and facilitate technical training.",
       btnContact: "Get in Touch",
       btnCv: "Download CV",
-      statusTitle: "Computer Officer",
+      statusTitle: "IT & Statistical Systems Officer",
       statusMeta: "BPS Bulungan Regency · North Kalimantan",
       portraitAlt: "Portrait of Novanni Indi Pradana (pradanain)",
     },
     whatIDo: {
-      title: "What I Build & Deliver",
+      title: "Capabilities",
       subtitle: "Bridging statistical domain knowledge with practical software engineering.",
     },
     projects: {
@@ -138,9 +138,9 @@ const UI_STRINGS = {
       impact: "Impact",
       details: "Details",
       closeModal: "Close modal",
-      techStack: "Tech Stack & Context",
+      techStack: "Tech Stack",
       screens: "screens",
-      placeholder: "Preview Placeholder",
+      placeholder: "Preview unavailable",
       prevSlide: "Previous screenshot",
       nextSlide: "Next screenshot",
     },

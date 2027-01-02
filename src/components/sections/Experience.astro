@@ -5,6 +5,7 @@ import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { getSectionId } from "@/config/navigation";
 import { getUiStrings } from "@/i18n/ui";
 import { getLangFromUrl, getPortfolioData } from "@/lib/data";
+import { formatDuration } from "@/lib/duration";
 import { badgeClass, buttonClass } from "@/lib/ui";
 import { withBase } from "@/lib/withBase";
 import type { Lang } from "@/types/portfolio";
@@ -30,7 +31,7 @@ const { experiences } = getPortfolioData(lang);
             class={`absolute left-[5px] sm:left-[9px] top-7 h-3.5 w-3.5 rounded-full border-2 border-primary bg-background ring-4 ring-background ${idx === 0 ? "shadow-[0_0_0_4px_hsl(var(--primary)/0.15)]" : ""}`}
           ></span>
 
-          <article class="interactive-card reveal-on-scroll space-y-4 p-5 sm:p-6">
+          <article class="surface-card reveal-on-scroll space-y-4 p-5 sm:p-6">
             <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div class="flex min-w-0 items-start gap-3.5">
                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-background p-1.5 shadow-2xs">
@@ -56,9 +57,24 @@ const { experiences } = getPortfolioData(lang);
                 </div>
               </div>
 
-              <span class="self-start shrink-0 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
-                {exp.period}
-              </span>
+              <div class="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-border/70 bg-secondary/75 px-3 py-1 text-xs">
+                {!exp.endDate ? (
+                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+                ) : null}
+                <span class="font-medium tabular-nums text-foreground">{exp.period}</span>
+                {exp.startDate ? (
+                  <>
+                    <span class="text-muted-foreground/50" aria-hidden="true">·</span>
+                    <span
+                      class="font-normal tabular-nums text-muted-foreground"
+                      data-duration-start={exp.startDate}
+                      data-duration-end={exp.endDate}
+                    >
+                      {formatDuration(exp.startDate, exp.endDate, lang)}
+                    </span>
+                  </>
+                ) : null}
+              </div>
             </div>
 
             {exp.summary ? (

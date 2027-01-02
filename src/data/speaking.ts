@@ -44,8 +44,8 @@ const SPEAKING_RECORDS: SpeakingRecord[] = [
       en: "National Instructor (Instruktur Nasional)",
     },
     organizer: {
-      id: "BPS RI — Post Enumeration Survey SE2026",
-      en: "BPS RI — Post Enumeration Survey SE2026",
+      id: "BPS · Post Enumeration Survey SE2026",
+      en: "BPS · Post Enumeration Survey SE2026",
     },
     period: { id: "2026", en: "2026" },
     location: { id: "Nasional", en: "National" },
@@ -70,8 +70,8 @@ const SPEAKING_RECORDS: SpeakingRecord[] = [
       en: "Regional Instructor (Instruktur Daerah)",
     },
     organizer: {
-      id: "BPS — Sensus Ekonomi 2026",
-      en: "BPS — Economic Census 2026",
+      id: "BPS · Sensus Ekonomi 2026",
+      en: "BPS · Economic Census 2026",
     },
     period: { id: "2026", en: "2026" },
     location: { id: "Kalimantan Utara", en: "North Kalimantan" },

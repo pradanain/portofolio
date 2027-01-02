@@ -24,7 +24,7 @@ const categories = ["All", ...Array.from(new Set(allProjects.map((p) => p.catego
       <SectionHeader title={ui.title} subtitle={ui.subtitle} />
 
       <div class="w-full max-w-full self-start lg:w-auto lg:shrink-0 lg:self-end">
-        <div class="inline-flex max-w-full items-center gap-1 overflow-x-auto whitespace-nowrap rounded-xl border border-border/80 bg-background/80 p-1 shadow-2xs backdrop-blur-md">
+        <div class="inline-flex max-w-full items-center gap-1 overflow-x-auto whitespace-nowrap rounded-xl border border-border/90 bg-background/80 p-1 shadow-2xs backdrop-blur-md">
           {categories.map((category) => (
             <button
               type="button"
@@ -41,23 +41,24 @@ const categories = ["All", ...Array.from(new Set(allProjects.map((p) => p.catego
 
     <div class="grid gap-6 md:grid-cols-2" data-expandable-list="projects">
       {allProjects.map((project, idx) => {
-        const isHidden = idx >= 6;
+        const isHidden = idx >= 5;
+        const isFeatured = idx === 0;
         return (
           <div
-            class={isHidden ? "hidden" : ""}
+            class={`${isFeatured ? "md:col-span-2" : ""} ${isHidden ? "hidden" : ""}`.trim()}
             data-project-item
             data-project-category={project.category}
             data-project-year={project.year ?? "0"}
             data-project-order={String(idx)}
             data-expandable-item={isHidden ? "true" : "false"}
           >
-            <ProjectCard project={project} lang={lang} />
+            <ProjectCard project={project} lang={lang} featured={isFeatured} />
           </div>
         );
       })}
     </div>
 
-    {allProjects.length > 6 && (
+    {allProjects.length > 5 && (
       <ExpandButton
         listId="projects"
         showAllText={ui.showAll}

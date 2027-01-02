@@ -15,14 +15,13 @@ export function initProfileTabs() {
       b.classList.toggle("text-primary-foreground", isActive);
       b.classList.toggle("shadow-sm", isActive);
       b.classList.toggle("text-muted-foreground", !isActive);
-      b.classList.toggle("hover:bg-slate-200/80", !isActive);
-      b.classList.toggle("dark:hover:bg-secondary/70", !isActive);
+      b.classList.toggle("hover:bg-surface-hover", !isActive);
       b.classList.toggle("hover:text-foreground", !isActive);
 
       const countBadge = b.querySelector<HTMLElement>("[data-tab-count]");
       if (countBadge) {
-        countBadge.classList.toggle("bg-primary-foreground/20", isActive);
-        countBadge.classList.toggle("text-primary-foreground", isActive);
+        countBadge.classList.toggle("bg-primary-foreground", isActive);
+        countBadge.classList.toggle("text-primary", isActive);
         countBadge.classList.toggle("bg-secondary", !isActive);
         countBadge.classList.toggle("text-muted-foreground", !isActive);
       }

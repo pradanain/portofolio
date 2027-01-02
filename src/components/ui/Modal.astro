@@ -27,7 +27,7 @@ const {
     <div class="flex items-start justify-between gap-4 border-b border-border/70 px-5 py-4 sm:px-6">
       <div class="min-w-0 space-y-1">
         <div class="flex flex-wrap items-center gap-2">
-          <span class={badgeClass({ variant: "default" })}>{badge}</span>
+          <span class={badgeClass({ variant: "secondary" })}>{badge}</span>
           {period ? (
             <span class="rounded-full bg-secondary px-2.5 py-0.5 font-mono text-xs font-medium text-secondary-foreground">
               {period}
@@ -48,8 +48,10 @@ const {
       </button>
     </div>
 
-    <div class={bodyClass}>
-      <slot />
-    </div>
+    <template data-modal-template>
+      <div class={bodyClass}>
+        <slot />
+      </div>
+    </template>
   </div>
 </dialog>

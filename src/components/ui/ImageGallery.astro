@@ -23,8 +23,8 @@ const {
   prevLabel,
   nextLabel,
   tallMode = false,
-  maxWidth = 1920,
-  thumbWidth = 360,
+  maxWidth = 1280,
+  thumbWidth = 280,
 } = Astro.props;
 
 const thumbGridClass =
@@ -48,9 +48,9 @@ const thumbGridClass =
           <Image
             src={item.image}
             alt={item.alt ?? item.label}
-            widths={[960, Math.min(maxWidth, item.image.width)]}
+            widths={[640, Math.min(maxWidth, item.image.width)]}
             sizes="(max-width: 768px) 95vw, 900px"
-            quality={92}
+            quality={82}
             format="webp"
             loading="lazy"
             class={
@@ -67,7 +67,7 @@ const thumbGridClass =
       type="button"
       data-gallery-prev
       aria-label={prevLabel}
-      class="absolute left-3.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full media-pill shadow-md transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      class="absolute left-3.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full media-pill shadow-md transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <Icon name="chevron-left" class="h-4 w-4" />
     </button>
@@ -76,7 +76,7 @@ const thumbGridClass =
       type="button"
       data-gallery-next
       aria-label={nextLabel}
-      class="absolute right-3.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full media-pill shadow-md transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      class="absolute right-3.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full media-pill shadow-md transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <Icon name="chevron-right" class="h-4 w-4" />
     </button>
@@ -93,6 +93,8 @@ const thumbGridClass =
         type="button"
         data-gallery-thumb={String(idx)}
         aria-label={item.label}
+        aria-pressed={idx === 0 ? "true" : "false"}
+        aria-current={idx === 0 ? "true" : undefined}
         class={`overflow-hidden rounded-lg border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
           idx === 0
             ? "border-primary ring-2 ring-primary/35 opacity-100"
@@ -103,7 +105,7 @@ const thumbGridClass =
           src={item.image}
           alt={item.label}
           width={thumbWidth}
-          quality={80}
+          quality={72}
           format="webp"
           loading="lazy"
           class="aspect-[16/9] w-full object-cover object-top"

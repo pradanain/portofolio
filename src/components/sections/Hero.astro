@@ -33,7 +33,7 @@ const linkedinLink = SITE_CONFIG.socialLinks.find((s) => s.channel === "linkedin
           <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] leading-[1.12]">
             {SITE_CONFIG.name}
           </h1>
-          <p class="text-base font-medium text-primary sm:text-lg">
+          <p class="text-base font-medium text-secondary-foreground sm:text-lg">
             {SITE_CONFIG.roleHeadline}
           </p>
         </div>
@@ -66,7 +66,7 @@ const linkedinLink = SITE_CONFIG.socialLinks.find((s) => s.channel === "linkedin
           </a>
         </div>
 
-        <div class="flex flex-wrap items-center gap-5 pt-1 text-xs font-medium text-muted-foreground">
+        <div class="flex flex-wrap items-center gap-5 pt-1 text-xs font-medium">
           <a
             href={githubLink.href}
             target="_blank"
@@ -74,7 +74,7 @@ const linkedinLink = SITE_CONFIG.socialLinks.find((s) => s.channel === "linkedin
             data-ga-event="contact_click"
             data-ga-location="hero"
             data-ga-channel="github"
-            class="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+            class="inline-flex items-center gap-1.5 rounded-sm text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <Icon name="github" class="h-4 w-4" />
             <span>{githubLink.label} ({githubLink.handle[lang]})</span>
@@ -87,7 +87,7 @@ const linkedinLink = SITE_CONFIG.socialLinks.find((s) => s.channel === "linkedin
             data-ga-event="contact_click"
             data-ga-location="hero"
             data-ga-channel="linkedin"
-            class="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+            class="inline-flex items-center gap-1.5 rounded-sm text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <Icon name="linkedin" class="h-4 w-4" />
             <span>{linkedinLink.label}</span>
@@ -96,12 +96,7 @@ const linkedinLink = SITE_CONFIG.socialLinks.find((s) => s.channel === "linkedin
       </div>
 
       <div class="relative mx-auto w-full max-w-[320px] md:ml-auto">
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute -inset-4 rounded-3xl bg-primary/15 blur-2xl dark:bg-primary/20"
-        ></div>
-
-        <figure class="relative overflow-hidden rounded-3xl border border-border/80 bg-card p-2.5 shadow-xl shadow-slate-900/8 dark:shadow-black/40">
+        <figure class="relative overflow-hidden rounded-3xl border border-border/80 bg-card p-2.5 shadow-xl shadow-foreground/8 dark:shadow-black/40">
           <Image
             src={profileImage}
             alt={ui.portraitAlt}

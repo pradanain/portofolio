@@ -36,7 +36,7 @@ const tabs: { id: string; label: string; count: number; icon: IconName }[] = [
     <div
       role="tablist"
       aria-label={ui.title}
-      class="inline-flex flex-wrap items-center gap-1.5 rounded-2xl glass-panel p-1.5 shadow-xs"
+      class="grid w-full grid-cols-2 gap-1.5 rounded-2xl glass-panel p-1.5 shadow-xs sm:inline-flex sm:w-auto sm:flex-wrap sm:items-center"
       id="profile-tablist"
     >
       {tabs.map((tab, i) => (
@@ -49,20 +49,22 @@ const tabs: { id: string; label: string; count: number; icon: IconName }[] = [
           tabindex={i === 0 ? 0 : -1}
           data-profile-tab={tab.id}
           class={cx(
-            "profile-tab-btn inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm",
+            "profile-tab-btn inline-flex items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:justify-start sm:text-sm",
             i === 0
               ? "bg-primary text-primary-foreground shadow-sm"
-              : "text-muted-foreground hover:bg-slate-200/80 hover:text-foreground dark:hover:bg-secondary/70"
+              : "text-muted-foreground hover:bg-surface-hover hover:text-foreground"
           )}
         >
-          <Icon name={tab.icon} class="h-4 w-4 shrink-0" />
-          <span>{tab.label}</span>
+          <span class="inline-flex items-center gap-2">
+            <Icon name={tab.icon} class="h-4 w-4 shrink-0" />
+            <span>{tab.label}</span>
+          </span>
           <span
             data-tab-count
             class={cx(
-              "rounded-md px-1.5 py-0.5 text-[11px] font-semibold",
+              "rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums",
               i === 0
-                ? "bg-primary-foreground/20 text-primary-foreground"
+                ? "bg-primary-foreground text-primary"
                 : "bg-secondary text-muted-foreground"
             )}
           >

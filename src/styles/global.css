@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -11,13 +29,18 @@
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-surface-hover: hsl(var(--surface-hover));
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-accent: hsl(var(--accent));
   --color-accent-foreground: hsl(var(--accent-foreground));
   --color-border: hsl(var(--border));
+  --color-border-control: hsl(var(--border-control));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+  --color-media-pill: hsl(var(--media-pill-bg));
+  --color-media-pill-foreground: hsl(var(--media-pill-fg));
+  --color-media-pill-border: hsl(var(--media-pill-border));
 
   --radius-xl: var(--radius);
   --radius-lg: calc(var(--radius) - 2px);
@@ -38,13 +61,21 @@
     --primary-foreground: 0 0% 100%;
     --secondary: 220 22% 93.5%;
     --secondary-foreground: 222 47% 14%;
+    --surface-hover: 220 20% 89%;
     --muted: 220 22% 93.5%;
     --muted-foreground: 215 19% 38%;
-    --accent: 210 90% 50%;
+    --accent: 224 78% 42%;
     --accent-foreground: 0 0% 100%;
     --border: 220 17% 85%;
-    --input: 220 17% 85%;
+    --border-control: 218 16% 54%;
+    --input: 218 16% 54%;
     --ring: 224 76% 48%;
+    --shadow-color: 222 47% 11%;
+    --highlight-color: 0 0% 100%;
+    --scrim: 224 45% 6%;
+    --media-pill-bg: 222 47% 11%;
+    --media-pill-fg: 0 0% 100%;
+    --media-pill-border: 0 0% 100%;
     --radius: 14px;
   }
 
@@ -57,13 +88,21 @@
     --primary-foreground: 224 36% 6%;
     --secondary: 220 22% 14%;
     --secondary-foreground: 210 40% 96%;
+    --surface-hover: 220 20% 18%;
     --muted: 220 22% 14%;
     --muted-foreground: 215 18% 65%;
-    --accent: 199 89% 55%;
+    --accent: 217 91% 66%;
     --accent-foreground: 224 36% 6%;
     --border: 218 22% 17%;
-    --input: 218 22% 17%;
+    --border-control: 216 18% 44%;
+    --input: 216 18% 44%;
     --ring: 217 91% 62%;
+    --shadow-color: 0 0% 0%;
+    --highlight-color: 0 0% 100%;
+    --scrim: 224 45% 6%;
+    --media-pill-bg: 224 36% 6%;
+    --media-pill-fg: 210 40% 98%;
+    --media-pill-border: 210 40% 98%;
   }
 
   * {
@@ -146,7 +185,7 @@
   }
 
   .section-eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/[0.06] px-3 py-1 text-xs font-medium text-primary;
+    @apply inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground;
   }
 
   .section-title {
@@ -157,65 +196,47 @@
     @apply max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base;
   }
 
+  .surface-card {
+    @apply relative overflow-hidden rounded-2xl border border-border/90 dark:border-border/80 bg-card;
+    box-shadow:
+      0 1px 3px hsl(var(--shadow-color) / 0.04),
+      0 8px 24px -14px hsl(var(--shadow-color) / 0.08),
+      inset 0 1px 0 0 hsl(var(--highlight-color) / 0.7);
+  }
+
+  .dark .surface-card {
+    box-shadow:
+      0 10px 28px -16px hsl(var(--shadow-color) / 0.45),
+      inset 0 1px 0 0 hsl(var(--highlight-color) / 0.04);
+  }
+
   .interactive-card {
     @apply relative overflow-hidden rounded-2xl border border-border/90 dark:border-border/80 bg-card transition-all duration-300 ease-out;
     isolation: isolate;
     box-shadow:
-      0 1px 3px rgba(15, 23, 42, 0.05),
-      0 10px 28px -14px rgba(15, 23, 42, 0.1),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+      0 1px 3px hsl(var(--shadow-color) / 0.05),
+      0 10px 28px -14px hsl(var(--shadow-color) / 0.1),
+      inset 0 1px 0 0 hsl(var(--highlight-color) / 0.7);
   }
 
   .dark .interactive-card {
     box-shadow:
-      0 12px 32px -16px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+      0 12px 32px -16px hsl(var(--shadow-color) / 0.55),
+      inset 0 1px 0 0 hsl(var(--highlight-color) / 0.05);
   }
 
   .interactive-card:hover {
     @apply -translate-y-0.5 border-primary/50 dark:border-primary/40;
     box-shadow:
-      0 4px 12px rgba(15, 23, 42, 0.07),
-      0 20px 38px -14px rgba(15, 23, 42, 0.16),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+      0 4px 12px hsl(var(--shadow-color) / 0.07),
+      0 20px 38px -14px hsl(var(--shadow-color) / 0.16),
+      inset 0 1px 0 0 hsl(var(--highlight-color) / 0.8);
   }
 
   .dark .interactive-card:hover {
     box-shadow:
-      0 18px 40px -16px rgba(0, 0, 0, 0.7),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-  }
-
-  .interactive-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 300ms ease;
-    background: radial-gradient(
-      360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-      hsl(var(--primary) / 0.12),
-      transparent 65%
-    );
-    z-index: 0;
-  }
-
-  .dark .interactive-card::before {
-    background: radial-gradient(
-      360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-      hsl(var(--primary) / 0.09),
-      transparent 65%
-    );
-  }
-
-  .interactive-card:hover::before {
-    opacity: 1;
-  }
-
-  .interactive-card > * {
-    position: relative;
-    z-index: 1;
+      0 18px 40px -16px hsl(var(--shadow-color) / 0.7),
+      inset 0 1px 0 0 hsl(var(--highlight-color) / 0.08);
   }
 
   .project-modal {
@@ -231,7 +252,7 @@
   }
 
   .project-modal::backdrop {
-    background: rgba(9, 13, 24, 0.65);
+    background: hsl(var(--scrim) / 0.65);
     backdrop-filter: blur(6px);
   }
 
@@ -264,7 +285,7 @@
   }
 
   .filter-btn {
-    @apply inline-flex items-center justify-center whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-all duration-200 hover:bg-slate-200/80 hover:text-foreground dark:hover:bg-secondary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+    @apply inline-flex items-center justify-center whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-all duration-200 hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
 
   .filter-btn[aria-pressed="true"] {
@@ -279,11 +300,11 @@
   }
 
   .glass-panel {
-    @apply border border-border/90 dark:border-white/10 bg-card/90 dark:bg-card/75 backdrop-blur-xl;
+    @apply border border-border-control bg-card/90 dark:bg-card/75 backdrop-blur-xl;
   }
 
   .media-pill {
-    @apply border border-white/20 bg-slate-900/80 text-white shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-slate-950/80;
+    @apply border border-media-pill-border/20 bg-media-pill/80 text-media-pill-foreground shadow-sm backdrop-blur-md;
   }
 
   .has-js .reveal-on-scroll {

@@ -71,9 +71,9 @@ const langSwitchHref = withBase(isEn ? "" : "en/");
         aria-label={ui.switchLangLabel}
         title={ui.switchLangTitle}
       >
-        <span class={isEn ? "text-muted-foreground/60" : "font-semibold text-foreground"}>ID</span>
+        <span class={isEn ? "text-muted-foreground" : "font-semibold text-foreground"}>ID</span>
         <span aria-hidden="true" class="text-muted-foreground/40">/</span>
-        <span class={isEn ? "font-semibold text-foreground" : "text-muted-foreground/60"}>EN</span>
+        <span class={isEn ? "font-semibold text-foreground" : "text-muted-foreground"}>EN</span>
       </a>
       <ThemeToggle lang={lang} />
 
@@ -119,7 +119,7 @@ const langSwitchHref = withBase(isEn ? "" : "en/");
               {navItems.map((item) => (
                 <a
                   href={item.href}
-                  class="rounded-xl border border-border/60 bg-card/70 px-4 py-3 text-muted-foreground transition-colors hover:border-primary/35 hover:text-foreground"
+                  class="rounded-xl border border-border-control bg-card/70 px-4 py-3 text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   data-mobile-nav-link
                 >
                   {item.label}
@@ -146,7 +146,7 @@ const langSwitchHref = withBase(isEn ? "" : "en/");
   }
 
   .mobile-nav-dialog::backdrop {
-    background: rgba(9, 13, 24, 0.55);
+    background: hsl(var(--scrim) / 0.55);
     backdrop-filter: blur(4px);
   }
 
@@ -192,17 +192,13 @@ const langSwitchHref = withBase(isEn ? "" : "en/");
   }
 
   .nav-link:hover {
-    background: hsl(220 20% 90% / 0.85);
+    background: hsl(var(--surface-hover));
     color: hsl(var(--foreground));
-  }
-
-  :global(.dark) .nav-link:hover {
-    background: hsl(var(--secondary) / 0.8);
   }
 
   .nav-link:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px hsl(var(--ring));
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
   }
 
   .nav-link[data-active="true"] {
